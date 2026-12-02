@@ -43,7 +43,7 @@
   .hide{display:none}
   .lock{background:#140708;border:1px solid #4a1418;border-radius:16px;padding:18px;margin-top:16px}
   .lock h3{margin:0 0 10px;font-size:17px}
-  .lr{padding:11px 0;border-top:1px solid #2a1214;font-size:15px}
+  .lr{padding:12px 0;border-top:1px solid #2a1214;font-size:15.5px;line-height:1.7}
   .lr:first-of-type{border-top:0}
   .lr b{color:#ff4a55;font-size:18px}
   .blur{display:inline-block;filter:blur(5px);color:#ddd;user-select:none;margin-left:4px}
@@ -96,7 +96,7 @@
       여기까지가 무료 풀이예요. <b>종합 사주 풀이</b>에서는 2027년 돈·일·연애 흐름, 달마다 좋은 시기,
       궁합, 궁금한 점 답변까지 PDF 30쪽 이상으로 정리해 드려요. (40,000원, 정보 받은 후 48시간 이내 발송)
     </div>
-    <a class="cta main" onclick="track('paid')" href="https://pf.kakao.com/_ZSQLn/chat" target="_blank" rel="noopener">📕 몇 월인지 전부 보기 · 종합 풀이 신청</a>
+    <a class="cta main" onclick="track('paid')" href="https://pf.kakao.com/_ZSQLn/chat" target="_blank" rel="noopener">📕 가려진 달 전부 보기 · 종합 풀이 신청</a>
     <div class="why">AI 자동 리포트가 아니라, 사람이 검토한 30쪽 풀이 + 궁합 + 질문 답변</div>
     <a class="cta sub" onclick="track('ch')" href="https://pf.kakao.com/_ZSQLn/friend" target="_blank" rel="noopener">🌙 카카오 채널 추가하고 소식 받기</a>
     <a class="cta sub" href="https://www.threads.com/@hyunwol_saju" target="_blank" rel="noopener">매일 띠·일간별 운세 보기 (Threads)</a>
@@ -140,14 +140,16 @@ $('f').onsubmit=e=>{
   $('one').textContent=s.elemLine+' '+s.one;
   $('yrt').textContent='2027년 흐름';$('flow').textContent=s.flow;
   $('warn').textContent=r.notes.length?'※ '+r.notes.join(' '):'';
-  const t=freeTeasers(r,segVal.g,2027);const who=name==='내'?'':name+'님의 ';
-  const B='<span class="blur">●월 · ●월 · ●월</span>';
+  const t=freeTeasers(r,segVal.g,2027);const who=name==='내'?'':name+'님, ';
+  const M=n=>'<span class="blur">'+Array.from({length:Math.max(n,1)},()=>'●월').join(' · ')+'</span>';
+  const S='<span class="blur">██ ████ ███ ██████ ████</span>';
+  const REL={"합":"합으로 딱 묶여요","반합":"반합으로 손을 잡아요","충":"충으로 정면에서 부딪혀요","형":"형으로 서로 긁혀요","원진":"원진으로 밀고 당겨요","같은 글자":"같은 글자로 겹쳐요"};
   let rows='';
-  rows+=`<div class="lr">💰 2027년 <b>돈 별(재성)</b>이 뜨는 달 <b>${t.money}번</b>${t.money?'<div class="lk">🔒 몇 월인지'+B+'</div>':'<div class="lk">🔒 돈 별이 안 뜨는 해에 돈을 다루는 법</div>'}</div>`;
-  rows+=`<div class="lr">🤝 <b>귀인 글자</b>가 들어오는 달 <b>${t.gMonths}번</b>${t.gYear?' · 게다가 <b>2027년 자체가 귀인의 해</b>':''}<div class="lk">🔒 어떤 사람이 언제 오는지${t.gMonths?B:''}</div></div>`;
-  rows+=t.rel?`<div class="lr">💍 배우자 자리 ${t.dayBr}와 2027년 ${t.yearBr}가 <b>${t.rel}</b> 관계<div class="lk">🔒 이 관계가 연애·결혼에 뜻하는 것</div></div>`:`<div class="lr">💍 배우자 자리에 <b>인연 별</b>이 닿는 달 <b>${t.spouseMonths}번</b><div class="lk">🔒 몇 월인지${B}</div></div>`;
-  rows+=`<div class="lr">💼 일·평가 별(관성)이 뜨는 달 <b>${t.job}번</b><div class="lk">🔒 이직·승진을 움직이기 좋은 때${t.job?B:''}</div></div>`;
-  $('lock').innerHTML='<h3>🔒 '+who+'2027년, 여기부터는 종합 풀이에서</h3>'+rows;
+  rows+=t.money?`<div class="lr">💰 2027년, <b>돈 들어오는 달이 ${t.money}번</b>이나 있어요.<br>그 달은 바로 ${M(t.money)}이에요.</div>`:`<div class="lr">💰 2027년엔 돈 별이 직접 뜨는 달이 없어요.<br>이런 해에 돈을 지키는 법은 ${S}</div>`;
+  rows+=(t.gMonths||t.gYear)?`<div class="lr">🤝 나를 도와줄 <b>귀인이 들어오는 달</b>은 ${t.gMonths?M(t.gMonths)+'이에요.':''}${t.gYear?'<br>게다가 <b>2027년은 한 해 전체가 귀인의 해</b>예요.':''}</div>`:`<div class="lr">🤝 귀인 글자가 직접 들어오는 달은 없지만,<br>도움을 받을 길은 따로 있어요. ${S}</div>`;
+  rows+=t.rel?`<div class="lr">💍 내 <b>배우자 자리</b>가 2027년과 <b>${REL[t.rel]}</b>.<br>연애·결혼에서 이게 뜻하는 건 ${S}</div>`:`<div class="lr">💍 <b>인연이 닿는 달이 ${t.spouseMonths}번</b> 있어요.<br>마음이 움직이기 쉬운 달은 ${M(t.spouseMonths)}이에요.</div>`;
+  rows+=t.job?`<div class="lr">💼 이직·승진, <b>움직이기 좋은 달</b>은 ${M(t.job)}이에요.</div>`:`<div class="lr">💼 직함·평가 별이 뜨는 달은 없어요.<br>대신 일에서 힘을 쓸 곳은 ${S}</div>`;
+  $('lock').innerHTML='<h3>🔒 '+who+'2027년 가려진 부분은<br>종합 풀이에서 열려요</h3>'+rows;
   $('f').classList.add('hide');$('res').classList.remove('hide');window.scrollTo(0,0);
 };
 function again(){$('res').classList.add('hide');$('f').classList.remove('hide');window.scrollTo(0,0);}
