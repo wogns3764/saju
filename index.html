@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사주 현월 | 무료 한 줄 풀이</title>
+<meta name="description" content="생년월일과 태어난 시간만 넣으면 사주 원국, 오행 비율, 한 줄 총평, 2027 정미년 흐름을 바로 보여 드려요.">
+<meta property="og:title" content="사주 현월 | 무료 한 줄 풀이">
+<meta property="og:description" content="생년월일만 넣으면 내 사주 여덟 글자와 2027년 흐름을 바로 확인">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0a0a;color:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 60px}
+  .brand{color:#c81e28;font-weight:700;letter-spacing:1px;font-size:14px}
+  .moon{width:56px;height:56px;border-radius:50%;background:#e8e4d7;float:right}
+  h1{font-size:26px;margin:6px 0 4px}
+  .sub{color:#9a9a9a;font-size:14px;margin-bottom:22px}
+  label{display:block;font-size:13px;color:#aaa;margin:14px 0 6px}
+  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#151515;color:#f2f2f2;font-size:16px}
+  .row{display:flex;gap:8px}.row>*{flex:1}
+  .seg{display:flex;gap:8px}.seg button{flex:1;padding:11px;border-radius:10px;border:1px solid #333;background:#151515;color:#bbb;font-size:15px}
+  .seg button.on{border-color:#c81e28;color:#fff;background:#2a0b0e}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#bbb;margin-top:8px}.chk input{width:auto}
+  .go{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#c81e28;color:#fff;font-size:17px;font-weight:700}
+  .privacy{color:#777;font-size:12px;margin-top:10px;text-align:center}
+  .card{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:16px;padding:20px;margin-top:26px}
+  .card h2{font-size:21px;margin:0 0 2px}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0}
+  .p{border:1px solid #333;border-radius:10px;text-align:center;padding:8px 2px}
+  .p.day{border-color:#c81e28}
+  .p .t{color:#888;font-size:12px}.p .h{font-size:30px;font-weight:700;line-height:1.25}.p .k{color:#999;font-size:12px}
+  .bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+  .bar .nm{width:52px}.bar .bg{flex:1;height:12px;background:#222;border-radius:6px;overflow:hidden}
+  .bar .fg{height:100%;background:#eee;border-radius:6px}.bar .fg.top{background:#c81e28}.bar .v{width:48px;text-align:right;color:#ccc}
+  .one{margin-top:16px;padding-top:14px;border-top:1px solid #2a2a2a;font-size:16px}
+  .yr{color:#c81e28;font-weight:700;margin-top:14px;font-size:14px}
+  .flow{color:#bbb;font-size:15px}
+  .warn{color:#e0b44c;font-size:13px;margin-top:12px}
+  .cta{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:15px;border-radius:12px;font-weight:700;font-size:16px}
+  .cta.main{background:#f2f2f2;color:#0a0a0a}.cta.sub{border:1px solid #444;color:#eee}
+  .what{color:#aaa;font-size:13.5px;margin-top:18px}
+  .foot{color:#666;font-size:12px;margin-top:28px;text-align:center}
+  .hide{display:none}
+  .lock{background:#140708;border:1px solid #4a1418;border-radius:16px;padding:18px;margin-top:16px}
+  .lock h3{margin:0 0 10px;font-size:17px}
+  .lr{padding:11px 0;border-top:1px solid #2a1214;font-size:15px}
+  .lr:first-of-type{border-top:0}
+  .lr b{color:#ff4a55;font-size:18px}
+  .blur{display:inline-block;filter:blur(5px);color:#ddd;user-select:none;margin-left:4px}
+  .lk{color:#999;font-size:13px;margin-top:3px}
+  .why{color:#aaa;font-size:13px;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="moon"></div>
+  <div class="brand">사주 현월</div>
+  <h1>무료 한 줄 풀이</h1>
+  <div class="sub">생년월일만 넣으면 내 사주 여덟 글자와<br>2027 정미년 흐름을 바로 보여 드려요.</div>
+
+  <form id="f" autocomplete="off">
+    <label>이름 또는 닉네임 (선택)</label>
+    <input id="nm" maxlength="10" placeholder="예: 현월">
+    <label>성별</label>
+    <div class="seg" id="g"><button type="button" data-v="여" class="on">여자</button><button type="button" data-v="남">남자</button></div>
+    <label>생년월일</label>
+    <div class="seg" id="cal"><button type="button" data-v="양력" class="on">양력</button><button type="button" data-v="음력">음력</button></div>
+    <div class="row" style="margin-top:8px">
+      <select id="yy"></select><select id="mm"></select><select id="dd"></select>
+    </div>
+    <div class="chk hide" id="leapBox"><input type="checkbox" id="leap"> 윤달</div>
+    <label>태어난 시간</label>
+    <div class="row"><select id="hh"></select><select id="mi"></select></div>
+    <div class="chk"><input type="checkbox" id="unk"> 시간을 몰라요</div>
+    <label>태어난 곳</label>
+    <div class="row"><select id="sido"></select><select id="sgg"></select></div>
+    <div class="privacy" style="text-align:left;margin-top:6px">태어난 곳의 경도에 따라 출생 시각을 몇 분 보정해요.</div>
+    <button class="go" type="submit">내 사주 보기</button>
+    <div class="privacy">입력한 정보는 이 휴대폰 안에서만 계산되고, 어디에도 저장·전송되지 않아요.</div>
+  </form>
+
+  <div id="res" class="hide">
+    <div class="card" id="card">
+      <div class="brand">사주 현월</div>
+      <h2 id="rt"></h2>
+      <div class="sub" id="rs" style="margin:0"></div>
+      <div class="pillars" id="pl"></div>
+      <div id="bars"></div>
+      <div class="one" id="one"></div>
+      <div class="yr" id="yrt"></div>
+      <div class="flow" id="flow"></div>
+      <div class="warn" id="warn"></div>
+    </div>
+    <div class="lock" id="lock"></div>
+    <div class="what">
+      여기까지가 무료 풀이예요. <b>종합 사주 풀이</b>에서는 2027년 돈·일·연애 흐름, 달마다 좋은 시기,
+      궁합, 궁금한 점 답변까지 PDF 30쪽 이상으로 정리해 드려요. (40,000원, 정보 받은 후 48시간 이내 발송)
+    </div>
+    <a class="cta main" onclick="track('paid')" href="https://pf.kakao.com/_ZSQLn/chat" target="_blank" rel="noopener">📕 몇 월인지 전부 보기 · 종합 풀이 신청</a>
+    <div class="why">AI 자동 리포트가 아니라, 사람이 검토한 30쪽 풀이 + 궁합 + 질문 답변</div>
+    <a class="cta sub" onclick="track('ch')" href="https://pf.kakao.com/_ZSQLn/friend" target="_blank" rel="noopener">🌙 카카오 채널 추가하고 소식 받기</a>
+    <a class="cta sub" href="https://www.threads.com/@hyunwol_saju" target="_blank" rel="noopener">매일 띠·일간별 운세 보기 (Threads)</a>
+    <div class="what" style="text-align:center">결과 화면을 캡처해 두면 나중에 다시 볼 수 있어요.</div>
+    <button class="go" style="background:#222" onclick="again()">다른 사람 사주 보기</button>
+  </div>
+  <div class="foot">사주 풀이는 재미와 참고용 해석이며 결과를 보장하지 않아요.<br>@hyunwol_saju</div>
+</div>
+
+<script>var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';var SRC=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,20);function track(k){try{fetch(APPS+'?ev='+k+'&src='+encodeURIComponent(SRC),{mode:'no-cors',credentials:'omit',keepalive:true});}catch(e){}}</script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function opts(el,a,b,fmt,sel){for(let i=a;i<=b;i++){const o=document.createElement('option');o.value=i;o.textContent=fmt(i);if(i===sel)o.selected=true;el.appendChild(o);}}
+opts($('yy'),1930,2026,i=>i+'년',1990);opts($('mm'),1,12,i=>i+'월',1);opts($('dd'),1,31,i=>i+'일',1);
+opts($('hh'),0,23,i=>i+'시',12);opts($('mi'),0,59,i=>String(i).padStart(2,'0')+'분',0);
+Object.keys(REGIONS).forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;$('sido').appendChild(o);});
+function fillSgg(){const s=$('sido').value;$('sgg').innerHTML='';Object.entries(REGIONS[s]).forEach(([g,l])=>{const o=document.createElement('option');o.value=l;o.textContent=g.replace('(구·군 모름) 시청·도청 기준','구·군 모름');$('sgg').appendChild(o);});}
+$('sido').onchange=fillSgg;fillSgg();
+const segVal={g:'여',cal:'양력'};
+['g','cal'].forEach(id=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');segVal[id]=b.dataset.v;if(id==='cal')$('leapBox').classList.toggle('hide',b.dataset.v!=='음력');}));
+$('unk').onchange=()=>{$('hh').disabled=$('mi').disabled=$('unk').checked;};
+track('open');
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  track('view');
+  const name=$('nm').value.trim()||'내';
+  let r;
+  try{
+    r=computeSaju({gender:segVal.g,year:+$('yy').value,month:+$('mm').value,day:+$('dd').value,
+      hour:$('unk').checked?null:+$('hh').value,minute:+$('mi').value,calendar:segVal.cal,leap:$('leap').checked,lon:+$('sgg').value,refYear:2027});
+  }catch(err){alert(err.message);return;}
+  const s=freeSummary(r);
+  $('rt').textContent=(name==='내'?'내':name+'님의')+' 사주';
+  $('rs').textContent=`${segVal.cal} ${$('yy').value}.${$('mm').value}.${$('dd').value} ${$('unk').checked?'시간 모름':$('hh').value+':'+String($('mi').value).padStart(2,'0')} · ${segVal.g}`;
+  $('pl').innerHTML=['시','일','월','년'].map(k=>{const v=r.pillars[k];if(!v)return `<div class="p"><div class="t">${k}주</div><div class="h" style="color:#555">?<br>?</div><div class="k">모름</div></div>`;
+    return `<div class="p ${k==='일'?'day':''}"><div class="t">${k}주</div><div class="h">${v.hanja[0]}<br>${v.hanja[1]}</div><div class="k">${v.name} · ${k==='일'?'나':v.stemGod}</div></div>`}).join('');
+  const mx=Math.max(...Object.values(r.elemPct));
+  $('bars').innerHTML=Object.entries(r.elemPct).map(([k,v],i)=>`<div class="bar"><div class="nm">${k}(${ELEM_H[i]})</div><div class="bg"><div class="fg ${v===mx&&v>0?'top':''}" style="width:${v}%"></div></div><div class="v">${v?v+'%':'없음'}</div></div>`).join('');
+  $('one').textContent=s.elemLine+' '+s.one;
+  $('yrt').textContent='2027년 흐름';$('flow').textContent=s.flow;
+  $('warn').textContent=r.notes.length?'※ '+r.notes.join(' '):'';
+  const t=freeTeasers(r,segVal.g,2027);const who=name==='내'?'':name+'님의 ';
+  const B='<span class="blur">●월 · ●월 · ●월</span>';
+  let rows='';
+  rows+=`<div class="lr">💰 2027년 <b>돈 별(재성)</b>이 뜨는 달 <b>${t.money}번</b>${t.money?'<div class="lk">🔒 몇 월인지'+B+'</div>':'<div class="lk">🔒 돈 별이 안 뜨는 해에 돈을 다루는 법</div>'}</div>`;
+  rows+=`<div class="lr">🤝 <b>귀인 글자</b>가 들어오는 달 <b>${t.gMonths}번</b>${t.gYear?' · 게다가 <b>2027년 자체가 귀인의 해</b>':''}<div class="lk">🔒 어떤 사람이 언제 오는지${t.gMonths?B:''}</div></div>`;
+  rows+=t.rel?`<div class="lr">💍 배우자 자리 ${t.dayBr}와 2027년 ${t.yearBr}가 <b>${t.rel}</b> 관계<div class="lk">🔒 이 관계가 연애·결혼에 뜻하는 것</div></div>`:`<div class="lr">💍 배우자 자리에 <b>인연 별</b>이 닿는 달 <b>${t.spouseMonths}번</b><div class="lk">🔒 몇 월인지${B}</div></div>`;
+  rows+=`<div class="lr">💼 일·평가 별(관성)이 뜨는 달 <b>${t.job}번</b><div class="lk">🔒 이직·승진을 움직이기 좋은 때${t.job?B:''}</div></div>`;
+  $('lock').innerHTML='<h3>🔒 '+who+'2027년, 여기부터는 종합 풀이에서</h3>'+rows;
+  $('f').classList.add('hide');$('res').classList.remove('hide');window.scrollTo(0,0);
+};
+function again(){$('res').classList.add('hide');$('f').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>
