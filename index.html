@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사주 현월 | 무료 한 줄 풀이</title>
-<meta name="description" content="생년월일과 태어난 시간만 넣으면 사주 원국, 오행 비율, 한 줄 총평, 2027 정미년 흐름을 바로 보여 드려요.">
+<meta name="description" content="생년월일과 태어난 시간만 넣으면 사주 원국, 오행 비율, 내 성향과 일상 팁, 2027 정미년 흐름을 바로 보여 드려요.">
 <meta property="og:title" content="사주 현월 | 무료 한 줄 풀이">
 <meta property="og:description" content="생년월일만 넣으면 내 사주 여덟 글자와 2027년 흐름을 바로 확인">
 <style>
@@ -34,7 +34,13 @@
   .bar .fg{height:100%;background:#eee;border-radius:6px}.bar .fg.top{background:#c81e28}.bar .v{width:48px;text-align:right;color:#ccc}
   .one{margin-top:16px;padding-top:14px;border-top:1px solid #2a2a2a;font-size:16px}
   .yr{color:#c81e28;font-weight:700;margin-top:14px;font-size:14px}
-  .flow{color:#bbb;font-size:15px}
+  .flow{color:#c9c0b5;font-size:14px}
+  .reading{margin:18px 0 0;padding:15px 0 0;border-top:1px solid #332929}
+  .reading h3{margin:3px 0 6px;font-size:18px;line-height:1.4;word-break:keep-all}
+  .reading p{margin:5px 0;color:#e3dbd2;font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+  .reading .label{color:#e3b695;font-size:12px;font-weight:700;letter-spacing:.05em}
+  .reading .tip{padding:9px 12px;margin-top:9px;border-left:2px solid #a84b52;background:#181112;border-radius:0 8px 8px 0}
+  .reading small{display:block;color:#a99b92;font-size:12px;margin-top:8px}
   .warn{color:#e0b44c;font-size:13px;margin-top:12px}
   .cta{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:15px;border-radius:12px;font-weight:700;font-size:16px}
   .cta.main{background:#f2f2f2;color:#0a0a0a}.cta.sub{border:1px solid #444;color:#eee}
@@ -56,7 +62,7 @@
   <div class="moon"></div>
   <div class="brand">사주 현월</div>
   <h1>무료 한 줄 풀이</h1>
-  <div class="sub">생년월일만 넣으면 내 사주 여덟 글자와<br>2027 정미년 흐름을 바로 보여 드려요.</div>
+  <div class="sub">내 사주 여덟 글자와 오행 비율은 물론,<br>일상에서 드러나는 내 모습과 2027년 힌트도 읽어 보세요.</div>
 
   <form id="f" autocomplete="off">
     <label>이름 또는 닉네임 (선택)</label>
@@ -86,9 +92,18 @@
       <div class="sub" id="rs" style="margin:0"></div>
       <div class="pillars" id="pl"></div>
       <div id="bars"></div>
-      <div class="one" id="one"></div>
-      <div class="yr" id="yrt"></div>
-      <div class="flow" id="flow"></div>
+      <section class="reading" aria-labelledby="one">
+        <div class="label" id="dayLabel"></div><h3 id="one"></h3>
+        <p id="lifeScene"></p><p id="lifeAdvice" class="tip"></p>
+      </section>
+      <section class="reading" aria-labelledby="balanceHead">
+        <div class="label">오행 읽기</div><h3 id="balanceHead">내가 균형을 잡는 방법</h3>
+        <p id="balance"></p><p id="elementTip" class="tip"></p><small id="timeNote"></small>
+      </section>
+      <section class="reading" aria-labelledby="yrt">
+        <div class="label">2027년 흐름</div><h3 id="yrt"></h3>
+        <p class="flow" id="flow"></p><p id="yearAction" class="tip"></p>
+      </section>
       <div class="warn" id="warn"></div>
     </div>
     <div class="lock" id="lock"></div>
@@ -111,6 +126,43 @@
 <script src="engine.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+
+const READING={
+  갑:['먼저 방향을 잡는 나무','회의가 길어지면 누가 시키지 않아도 “그럼 이렇게 해보면 어때요?” 하고 첫 방향을 꺼내는 편일 수 있어요.','앞장설 힘이 있는 만큼, 결론을 내기 전에 말이 없던 사람에게도 한 번 물어보면 내 방향이 더 단단해져요.'],
+  을:['막힌 길 옆에서 길을 찾는 덩굴','여럿이 여행 일정을 짤 때 계획이 틀어져도, 남들이 놓친 대안을 발견해 분위기를 살리는 편일 수 있어요.','상대에게 맞춰 주고 나서 내 마음이 뒤늦게 올라올 때는, 괜찮은 것과 양보하기 싫은 것을 하나씩 먼저 말해 보세요.'],
+  병:['사람들이 모일 때 빛나는 태양','어색한 모임에서 먼저 말을 건네거나, 일의 이유를 설명해 사람들의 의욕을 끌어올리는 편일 수 있어요.','모든 자리를 내가 밝힐 필요는 없어요. 가끔은 먼저 말하기보다 다른 사람이 빛날 질문 하나를 건네 보세요.'],
+  정:['필요한 곳을 살피는 등불','다들 괜찮다고 지나간 문장 하나를 조금 고쳐서 오해를 줄이는 식으로, 작은 차이를 발견하는 편일 수 있어요.','잘하고 싶은 마음에 사소한 부분까지 붙들고 있다면, 지금 손보면 정말 달라지는 것 하나만 남겨 보세요.'],
+  무:['흔들릴 때 중심을 잡는 산','주변이 급해질수록 무엇부터 지켜야 하는지 차분하게 짚어 주는 편일 수 있어요.','오래 버틸 수 있다고 해서 혼자 다 떠안을 필요는 없어요. 부탁받는 순간 내가 맡을 범위를 먼저 정해 보세요.'],
+  기:['작은 일을 키워 내는 텃밭','누구도 챙기지 않은 일을 알아차리고, 복잡한 일도 조금씩 손봐서 굴러가게 만드는 편일 수 있어요.','내가 돌보는 일은 많은데 정작 내 시간이 없다면, 달력에 나만을 위한 시간부터 잡아 두세요.'],
+  경:['얽힌 일을 한 번에 정리하는 단단한 쇠','선택지가 많아 다들 머뭇거릴 때, 쓸모없는 것부터 덜어 내고 무엇을 할지 정하는 편일 수 있어요.','결론이 맞아도 상대에겐 속도가 빠를 수 있어요. 결정한 이유를 한 문장 덧붙이면 단호함이 든든함으로 전해져요.'],
+  신:['거친 부분을 다듬는 보석','같은 결과물도 글자 하나, 색 하나를 바꿔 완성도를 높이는 편일 수 있어요. 남이 그냥 지나친 차이가 먼저 보이는 쪽이에요.','중요한 일에 그 눈을 아껴 쓰세요. 가벼운 일에는 내보내도 되는 기준을 미리 정해 두면 에너지가 덜 새요.'],
+  임:['여러 갈래를 품는 큰 강','이야기가 옆길로 샐 때도 서로 무관해 보이던 경험을 연결해 새로운 아이디어를 떠올리는 편일 수 있어요.','큰 그림을 그렸다면 다음 일은 작을수록 좋아요. 떠올린 것 중 하나를 오늘 15분 안에 할 수 있는 일로 쪼개 보세요.'],
+  계:['드러나지 않는 변화를 읽는 이슬','평소와 다른 말투나 답장 한 줄을 보고, 먼저 무슨 일이 있었는지 살펴보는 편일 수 있어요.','읽어 낸 분위기가 꼭 상대의 마음과 같지는 않아요. 혼자 추측을 늘리기보다 짧게 물어보는 쪽이 마음이 편해져요.']
+};
+const ELEMENT_HABIT={목:'시작하고 싶었던 일 하나에 15분만 써 보세요.',화:'고마웠던 사람에게 이유를 한 문장 덧붙여 전해 보세요.',토:'흐트러진 생활 루틴 중 지키기 쉬운 하나를 정해 보세요.',금:'해야 할 일 목록에서 이번 주에 안 해도 되는 것 하나를 지워 보세요.',수:'바로 답하기 어려운 일은 잠깐 메모해 두고 한 템포 뒤에 다시 보세요.'};
+const YEAR_TIPS={
+  비견:['내가 정한 속도로','자꾸 비교하게 되는 일이 있다면, 남의 결과 대신 지난달의 나와 비교할 기준 하나를 적어 보세요.'],
+  겁재:['함께할수록 기준은 먼저','같이 하는 일에선 정이 상하기 전에 시간·비용·역할을 한 줄씩 적어 두는 게 도움이 돼요.'],
+  식신:['보여 줄 수 있는 결과 하나','배워 놓고 미뤘던 일을 골라, 한 달 뒤 남에게 보여 줄 수 있는 작은 결과물 하나를 만들어 보세요.'],
+  상관:['생각을 말로만 두지 않기','바꾸고 싶은 일이 있으면 설명을 반복하기보다, 달라졌으면 하는 모습을 작은 예시로 보여 줘 보세요.'],
+  편재:['새 제안은 작게 시험하기','재미있어 보이는 제안이 와도 바로 크게 벌이기보다, 시간과 비용의 상한부터 정하고 작게 시험해 보세요.'],
+  정재:['반복되는 것을 잘 챙기기','매달 빠져나가는 돈이나 반복 업무를 한 번 살펴보고, 덜어 낼 것과 꾸준히 챙길 것을 하나씩 골라 보세요.'],
+  편관:['책임과 권한을 같이 적기','어려운 일을 맡게 된다면, 내가 결정할 수 있는 범위와 도움을 요청할 사람부터 확인해 보세요.'],
+  정관:['나중에 설명할 수 있게','지금 맡은 일의 기준과 결과를 간단히 적어 두세요. 역할이나 성과를 이야기할 때 기록이 말보다 편할 수 있어요.'],
+  편인:['낯선 관심사를 작게 써 보기','새로 배운 것이 재미있다면 더 공부하기 전에, 이미 하고 있는 일 하나에 적용해 봐도 좋아요.'],
+  정인:['도움을 더 구체적으로 받기','혼자 오래 막힌 문제가 있다면, 잘 아는 사람에게 “어디서부터 손보면 좋을까요?”처럼 작은 질문 하나를 보내 보세요.']
+};
+function expandedReading(r){
+  const day=STEMS[r.ds], [title,scene,advice]=READING[day];
+  const ep=Object.entries(r.elemPct), max=Math.max(...ep.map(([,v])=>v)),min=Math.min(...ep.map(([,v])=>v));
+  const tops=ep.filter(([,v])=>v===max).map(([k])=>k), lows=ep.filter(([,v])=>v===min).map(([k])=>k);
+  const scope=r.pillars['시']?'입력된 여덟 글자에서':'출생 시간을 제외한 여섯 글자에서';
+  const balance=max===min ? scope+' 다섯 오행이 같은 비율로 보여요. 지금 신경 쓰고 싶은 생활 습관 하나를 가볍게 골라 보세요.' : scope+' '+tops.join('·')+' 비중이 가장 높아요('+max+'%). '+lows.join('·')+' 비중은 상대적으로 낮지만, 성격의 결핍을 뜻하진 않아요.';
+  const habit=max===min ? '요즘 자주 미루는 일 하나에 15분만 써 보세요.' : ELEMENT_HABIT[lows[(r.ds+BRANCHES.indexOf(r.pillars['일'].name[1]))%lows.length]];
+  const [yearTitle,yearTip]=YEAR_TIPS[r.year.stemGod];
+  return {title,scene,advice,balance,habit,yearTitle,yearTip};
+}
+
 function opts(el,a,b,fmt,sel){for(let i=a;i<=b;i++){const o=document.createElement('option');o.value=i;o.textContent=fmt(i);if(i===sel)o.selected=true;el.appendChild(o);}}
 opts($('yy'),1930,2026,i=>i+'년',1990);opts($('mm'),1,12,i=>i+'월',1);opts($('dd'),1,31,i=>i+'일',1);
 opts($('hh'),0,23,i=>i+'시',12);opts($('mi'),0,59,i=>String(i).padStart(2,'0')+'분',0);
@@ -137,19 +189,24 @@ $('f').onsubmit=e=>{
     return `<div class="p ${k==='일'?'day':''}"><div class="t">${k}주</div><div class="h">${v.hanja[0]}<br>${v.hanja[1]}</div><div class="k">${v.name} · ${k==='일'?'나':v.stemGod}</div></div>`}).join('');
   const mx=Math.max(...Object.values(r.elemPct));
   $('bars').innerHTML=Object.entries(r.elemPct).map(([k,v],i)=>`<div class="bar"><div class="nm">${k}(${ELEM_H[i]})</div><div class="bg"><div class="fg ${v===mx&&v>0?'top':''}" style="width:${v}%"></div></div><div class="v">${v?v+'%':'없음'}</div></div>`).join('');
-  $('one').textContent=s.elemLine+' '+s.one;
-  $('yrt').textContent='2027년 흐름';$('flow').textContent=s.flow;
+  const ex=expandedReading(r);
+  $('dayLabel').textContent='내 사주를 한마디로 · '+STEMS[r.ds]+ELEM[STEM_ELEM[r.ds]]+'('+STEMS_H[r.ds]+') 일간';
+  $('one').textContent=ex.title;$('lifeScene').textContent=ex.scene;$('lifeAdvice').textContent=ex.advice;
+  $('balance').textContent=ex.balance;$('elementTip').textContent='가볍게 해볼 일: '+ex.habit;
+  $('timeNote').textContent=r.pillars['시']?'':'출생 시간을 알면 오행 비율과 풀이 일부가 달라질 수 있어요.';
+  $('yrt').textContent=ex.yearTitle;$('flow').textContent=s.flow;$('yearAction').textContent=ex.yearTip;
   $('warn').textContent=r.notes.length?'※ '+r.notes.join(' '):'';
   const t=freeTeasers(r,segVal.g,2027);const who=name==='내'?'':name+'님, ';
   const M=n=>'<span class="blur">'+Array.from({length:Math.max(n,1)},()=>'●월').join(' · ')+'</span>';
   const S='<span class="blur">██ ████ ███ ██████ ████</span>';
   const REL={"합":"합으로 딱 묶여요","반합":"반합으로 손을 잡아요","충":"충으로 정면에서 부딪혀요","형":"형으로 서로 긁혀요","원진":"원진으로 밀고 당겨요","같은 글자":"같은 글자로 겹쳐요"};
   let rows='';
-  rows+=t.money?`<div class="lr">💰 2027년, <b>돈 들어오는 달이 ${t.money}번</b>이나 있어요.<br>그 달은 바로 ${M(t.money)}이에요.</div>`:`<div class="lr">💰 2027년엔 돈 별이 직접 뜨는 달이 없어요.<br>이런 해에 돈을 지키는 법은 ${S}</div>`;
+  rows+=t.money?`<div class="lr">💰 2027년, <b>재물 흐름을 살펴볼 달이 ${t.money}번</b>이나 있어요.<br>그 달은 바로 ${M(t.money)}이에요.</div>`:`<div class="lr">💰 2027년엔 돈 별이 직접 뜨는 달이 없어요.<br>이런 해에 돈을 지키는 법은 ${S}</div>`;
   rows+=(t.gMonths||t.gYear)?`<div class="lr">🤝 나를 도와줄 <b>귀인이 들어오는 달</b>은 ${t.gMonths?M(t.gMonths)+'이에요.':''}${t.gYear?'<br>게다가 <b>2027년은 한 해 전체가 귀인의 해</b>예요.':''}</div>`:`<div class="lr">🤝 귀인 글자가 직접 들어오는 달은 없지만,<br>도움을 받을 길은 따로 있어요. ${S}</div>`;
-  rows+=t.rel?`<div class="lr">💍 내 <b>배우자 자리</b>가 2027년과 <b>${REL[t.rel]}</b>.<br>연애·결혼에서 이게 뜻하는 건 ${S}</div>`:`<div class="lr">💍 <b>인연이 닿는 달이 ${t.spouseMonths}번</b> 있어요.<br>마음이 움직이기 쉬운 달은 ${M(t.spouseMonths)}이에요.</div>`;
+  rows+=t.rel?`<div class="lr">💍 내 <b>배우자 자리</b>가 2027년과 <b>${REL[t.rel]}</b>.<br>연애·결혼에서 이게 뜻하는 건 ${S}</div>`:`<div class="lr">💍 <b>관계 흐름을 살펴볼 달이 ${t.spouseMonths}번</b> 있어요.<br>마음이 움직이기 쉬운 달은 ${M(t.spouseMonths)}이에요.</div>`;
   rows+=t.job?`<div class="lr">💼 이직·승진, <b>움직이기 좋은 달</b>은 ${M(t.job)}이에요.</div>`:`<div class="lr">💼 직함·평가 별이 뜨는 달은 없어요.<br>대신 일에서 힘을 쓸 곳은 ${S}</div>`;
-  $('lock').innerHTML='<h3>🔒 '+who+'2027년 가려진 부분은<br>종합 풀이에서 열려요</h3>'+rows;
+  $('lock').innerHTML='<h3></h3>'+rows;
+  $('lock').querySelector('h3').textContent=who+'2027년 월별 흐름은 종합 풀이에서 확인해요';
   $('f').classList.add('hide');$('res').classList.remove('hide');window.scrollTo(0,0);
 };
 function again(){$('res').classList.add('hide');$('f').classList.remove('hide');window.scrollTo(0,0);}
