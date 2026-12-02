@@ -59,7 +59,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="moon"></div>
+  <div class="moon" id="hwMoon" onclick="hwMoonTap()"></div>
   <div class="brand">사주 현월</div>
   <h1>무료 한 줄 풀이</h1>
   <div class="sub">내 사주 여덟 글자와 오행 비율은 물론,<br>일상에서 드러나는 내 모습과 2027년 힌트도 읽어 보세요.</div>
@@ -211,5 +211,7 @@ $('f').onsubmit=e=>{
 };
 function again(){$('res').classList.add('hide');$('f').classList.remove('hide');window.scrollTo(0,0);}
 </script>
+<div id="hwToast" style="display:none;position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;z-index:9;text-align:center"></div>
+<script>var hwTaps=0,hwT=null;function hwMoonTap(){hwTaps++;clearTimeout(hwT);hwT=setTimeout(function(){hwTaps=0},2500);if(hwTaps>=5){hwTaps=0;var on=false;try{on=localStorage.getItem('hw_me')==='1';if(on)localStorage.removeItem('hw_me');else localStorage.setItem('hw_me','1');}catch(e){}var t=document.getElementById('hwToast');t.textContent=on?'이 기기는 다시 기록에 포함돼요':'✓ 이 기기는 이제 기록에서 빠져요 (보름달 5번 다시 누르면 해제)';t.style.display='block';setTimeout(function(){t.style.display='none'},3500);}}</script>
 </body>
 </html>
