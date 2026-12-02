@@ -121,7 +121,7 @@
   <div class="foot">사주 풀이는 재미와 참고용 해석이며 결과를 보장하지 않아요.<br>@hyunwol_saju</div>
 </div>
 
-<script>var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';var SRC=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,20);function track(k){try{fetch(APPS+'?ev='+k+'&src='+encodeURIComponent(SRC),{mode:'no-cors',credentials:'omit',keepalive:true});}catch(e){}}</script>
+<script>var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';var SRC=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,20);try{if(new URLSearchParams(location.search).get('me')==='1')localStorage.setItem('hw_me','1');if(new URLSearchParams(location.search).get('me')==='0')localStorage.removeItem('hw_me');}catch(e){}function track(k){try{if(localStorage.getItem('hw_me')==='1')return;}catch(e){}try{fetch(APPS+'?ev='+k+'&src='+encodeURIComponent(SRC),{mode:'no-cors',credentials:'omit',keepalive:true});}catch(e){}}</script>
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script>
