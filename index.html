@@ -47,6 +47,13 @@
   .what{color:#aaa;font-size:13.5px;margin-top:18px}
   .foot{color:#666;font-size:12px;margin-top:28px;text-align:center}
   .hide{display:none}
+  .apply{background:#111;border:1px solid #333;border-radius:16px;padding:18px;margin-top:14px}
+  .apply h3{margin:0 0 4px;font-size:18px}
+  .apply .s2{color:#aaa;font-size:13px;margin-bottom:8px}
+  .apply textarea{width:100%;min-height:70px;padding:12px;border-radius:10px;border:1px solid #333;background:#151515;color:#f2f2f2;font-size:15px;font-family:inherit}
+  .apinfo{background:#1a1a1a;border-radius:10px;padding:10px 12px;font-size:14px;color:#ddd;margin:8px 0}
+  .acct{font-size:20px;font-weight:700;background:#1a1a1a;border-radius:10px;padding:14px;margin:12px 0;text-align:center;line-height:1.6}
+  .btn2{width:100%;padding:13px;border-radius:12px;border:1px solid #555;background:#222;color:#fff;font-size:15px;margin-top:6px}
   .lock{background:#140708;border:1px solid #4a1418;border-radius:16px;padding:18px;margin-top:16px}
   .lock h3{margin:0 0 10px;font-size:17px}
   .lr{padding:12px 0;border-top:1px solid #2a1214;font-size:15.5px;line-height:1.7}
@@ -111,7 +118,27 @@
       여기까지가 무료 풀이예요. <b>종합 사주 풀이</b>에서는 2027년 돈·일·연애 흐름, 달마다 좋은 시기,
       궁합, 궁금한 점 답변까지 PDF 30쪽 이상으로 정리해 드려요. (40,000원, 정보 받은 후 48시간 이내 발송)
     </div>
-    <a class="cta main" onclick="track('paid')" href="https://pf.kakao.com/_ZSQLn/chat" target="_blank" rel="noopener">📕 가려진 달 전부 보기 · 종합 풀이 신청</a>
+    <button type="button" class="cta main" style="width:100%;border:0;font-family:inherit;cursor:pointer" onclick="openApply()">📕 가려진 달 전부 보기 · 종합 풀이 신청</button>
+    <div id="apply" class="apply hide">
+      <h3>종합 사주 풀이 신청 · 40,000원</h3>
+      <div class="s2">궁합 포함 PDF 30쪽 이상 · 가려진 달 전부 + 궁금한 점 답변 · 입금 확인 후 48시간 안에 보내 드려요</div>
+      <div class="apinfo" id="apInfo"></div>
+      <label>이름 *</label><input id="apName" maxlength="20" placeholder="입금자명과 같게 적어 주세요">
+      <label>연락처 (휴대폰) * — PDF를 카카오톡이나 문자로 보내 드려요</label><input id="apPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000">
+      <label>이메일 (선택 — 메일로도 받고 싶다면)</label><input id="apEmail" type="email" maxlength="60">
+      <label>궁합 볼 상대 (선택)</label><textarea id="apPartner" maxlength="300" placeholder="예: 홍길동 / 남 / 양력 1990.5.3 / 오전 7시 / 서울"></textarea>
+      <label>궁금한 점 (선택, 최대 5개)</label><textarea id="apQ" maxlength="1500" placeholder="예: 2027년에 이직해도 될까?"></textarea>
+      <div class="chk" style="align-items:flex-start"><input type="checkbox" id="apAgree" style="margin-top:4px"> <span>풀이를 위해 위 정보를 사주 현월에게 보내는 데 동의해요. 풀이에만 쓰고 발송 후 30일 안에 삭제해요.</span></div>
+      <button type="button" class="go" id="apBtn" onclick="sendApply()">신청하기</button>
+    </div>
+    <div id="apDone" class="apply hide">
+      <h3>✓ 신청이 접수됐어요</h3>
+      <div class="s2">아래 계좌로 <b style="color:#fff">40,000원</b>을 입금해 주세요. 입금이 확인되면 48시간 안에 PDF를 보내 드려요.</div>
+      <div class="acct">카카오뱅크<br>3333-03-0288195<br><span style="font-size:15px;font-weight:400">예금주 정*훈</span></div>
+      <button type="button" class="btn2" onclick="copyAcct()">계좌번호 복사</button>
+      <div class="s2" style="margin-top:10px">입금자명은 신청하신 이름으로 해 주세요. 궁금한 점은 카카오톡 채널 '사주현월'로 편하게 물어봐 주세요.</div>
+      <a class="cta sub" href="https://pf.kakao.com/_ZSQLn/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+    </div>
     <div class="why">AI 자동 리포트가 아니라, 사람이 검토한 30쪽 풀이 + 궁합 + 질문 답변</div>
     <a class="cta sub" onclick="track('ch')" href="https://pf.kakao.com/_ZSQLn/friend" target="_blank" rel="noopener">🌙 카카오 채널 추가하고 소식 받기</a>
     <a class="cta sub" href="https://www.threads.com/@hyunwol_saju" target="_blank" rel="noopener">매일 띠·일간별 운세 보기 (Threads)</a>
@@ -182,6 +209,7 @@ $('f').onsubmit=e=>{
     r=computeSaju({gender:segVal.g,year:+$('yy').value,month:+$('mm').value,day:+$('dd').value,
       hour:$('unk').checked?null:+$('hh').value,minute:+$('mi').value,calendar:segVal.cal,leap:$('leap').checked,lon:+$('sgg').value,refYear:2027});
   }catch(err){alert(err.message);return;}
+  window.LAST={name:name==='내'?'':name,gender:segVal.g,cal:segVal.cal+($('leap').checked?'(윤달)':''),birth:$('yy').value+'.'+$('mm').value+'.'+$('dd').value,time:$('unk').checked?'모름':$('hh').value+':'+String($('mi').value).padStart(2,'0'),place:$('sido').value+' '+$('sgg').options[$('sgg').selectedIndex].text};
   const s=freeSummary(r);
   $('rt').textContent=(name==='내'?'내':name+'님의')+' 사주';
   $('rs').textContent=`${segVal.cal} ${$('yy').value}.${$('mm').value}.${$('dd').value} ${$('unk').checked?'시간 모름':$('hh').value+':'+String($('mi').value).padStart(2,'0')} · ${segVal.g}`;
@@ -210,6 +238,14 @@ $('f').onsubmit=e=>{
   $('f').classList.add('hide');$('res').classList.remove('hide');window.scrollTo(0,0);
 };
 function again(){$('res').classList.add('hide');$('f').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+<script>
+function openApply(){track('paid');var L=window.LAST||{};$('apInfo').textContent=(L.gender||'')+' · '+(L.cal||'')+' '+(L.birth||'')+' · '+(L.time==='모름'?'시간 모름':(L.time||''))+' · '+(L.place||'');if(L.name&&!$('apName').value)$('apName').value=L.name;$('apply').classList.remove('hide');$('apply').scrollIntoView({behavior:'smooth',block:'start'});}
+function sendApply(){var nm=$('apName').value.trim(),ph=$('apPhone').value.trim();if(!nm){alert('이름을 적어 주세요.');return;}if(ph.replace(/[^0-9]/g,'').length<9){alert('연락처를 확인해 주세요.');return;}if(!$('apAgree').checked){alert('정보 전달 동의에 체크해 주세요.');return;}
+var L=window.LAST||{};var b=new URLSearchParams({agree:'yes',name:nm,phone:ph,email:$('apEmail').value.trim(),gender:L.gender||'',cal:L.cal||'',birth:L.birth||'',time:L.time||'',place:L.place||'',partner:$('apPartner').value.trim(),questions:$('apQ').value.trim(),src:SRC});
+$('apBtn').disabled=true;$('apBtn').textContent='보내는 중…';
+fetch(APPS,{method:'POST',mode:'no-cors',credentials:'omit',body:b}).catch(function(){}).finally(function(){$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
+function copyAcct(){var t='카카오뱅크 3333-03-0288195';try{navigator.clipboard.writeText(t).then(function(){alert('계좌번호를 복사했어요.');},function(){prompt('길게 눌러 복사해 주세요',t);});}catch(e){prompt('길게 눌러 복사해 주세요',t);}}
 </script>
 </body>
 </html>
