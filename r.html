@@ -42,7 +42,7 @@
   <div class="sub" id="sub">결과를 불러오는 중이에요…</div>
   <div id="out"></div>
   <div class="foot">사주 풀이는 재미와 참고용 해석이며 결과를 보장하지 않아요.<br>
-    상호 브랜드부니 · 대표 정재훈 · 사업자등록번호 654-06-02864<br>통신판매업 신고 2026-충북청주-0558 · 문의 카카오톡 채널 '사주현월'</div>
+    상호 브랜드부니 · 대표 정재훈 · 사업자등록번호 654-06-02864<br>통신판매업 신고 2026-충북청주-0558 · 문의 카카오톡 채널 '사주현월'<br><a href="policy.html" style="color:#888">이용약관 · 개인정보처리방침 · 환불정책</a></div>
 </div>
 <script src="data.js"></script>
 <script src="engine.js"></script>
@@ -80,7 +80,7 @@ function months(list,tag){var a=list.filter(function(m){return m.tags.indexOf(ta
     ml.forEach(function(m){var chips=m.tags.map(function(x){return{money:'💰 돈',gw:'🤝 귀인',love:'💍 인연',job:'💼 일'}[x]}).map(function(c){return'<span class="chip">'+c+'</span>'}).join('');
       h+='<div class="mon"><div class="mh"><b>'+(m.label==='1월'?'2028년 1월':m.label)+' · '+m.gz+'월</b><span>'+m.range+'</span></div>'+(chips?'<div class="chips">'+chips+'</div>':'')+
       '<div class="tip">'+esc(m.tip)+'</div>'+(m.tip2?'<div class="tip2">'+esc(m.tip2)+'</div>':'')+'</div>';});
-    h+='<div class="note">달은 양력 1일이 아니라 절기(절입일) 기준이에요. 날짜 옆 범위가 그 달의 실제 기간이에요.<br>원국: '+esc(pil)+'</div></div>';
+    h+='<div class="note">달은 양력 1일이 아니라 절기(절입일) 기준이에요. 날짜 옆 범위가 그 달의 실제 기간이에요. 이 링크는 신청일로부터 30일 동안 열려요. 필요하면 화면을 캡처해 두세요.<br>원국: '+esc(pil)+'</div></div>';
     h+='<div class="card"><h2>더 깊게 보고 싶다면</h2><div class="tip">타고난 사주 전체, 궁합, 궁금한 점 답변까지 담은 <b>종합 사주 풀이(PDF 30쪽 이상)</b>도 있어요.</div>'+
       '<a class="cta" href="./?src=report">📕 종합 사주 풀이 보기</a></div>';
     document.getElementById('out').innerHTML=h;

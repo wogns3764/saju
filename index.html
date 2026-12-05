@@ -130,7 +130,8 @@
       <div id="apFull"><label>이메일 (선택 — 메일로도 받고 싶다면)</label><input id="apEmail" type="email" maxlength="60">
       <label>궁합 볼 상대 (선택)</label><textarea id="apPartner" maxlength="300" placeholder="예: 홍길동 / 남 / 양력 1990.5.3 / 오전 7시 / 서울"></textarea>
       <label>궁금한 점 (선택, 최대 5개)</label><textarea id="apQ" maxlength="1500" placeholder="예: 2027년에 이직해도 될까?"></textarea></div>
-      <div class="chk" style="align-items:flex-start"><input type="checkbox" id="apAgree" style="margin-top:4px"> <span>풀이를 위해 위 정보를 사주 현월에게 보내는 데 동의해요. 풀이에만 쓰고 발송 후 30일 안에 삭제해요.</span></div>
+      <div class="chk" style="align-items:flex-start"><input type="checkbox" id="apAgree" style="margin-top:4px"> <span>풀이를 위해 위 정보를 사주 현월에게 보내는 데 동의해요. 풀이에만 쓰고 발송 후 30일 안에 삭제해요. (<a href="policy.html#privacy" target="_blank" style="color:#ff7a82">개인정보처리방침</a>)</span></div>
+      <div class="s2" style="margin-top:8px">결과를 보내 드린 뒤에는 디지털 콘텐츠 특성상 환불이 어려워요. 보내기 전에는 전액 환불돼요. (<a href="policy.html#refund" target="_blank" style="color:#ff7a82">환불정책</a>)</div>
       <button type="button" class="go" id="apBtn" onclick="sendApply()">신청하기</button>
     </div>
     <div id="apDone" class="apply hide">
@@ -147,7 +148,7 @@
     <div class="what" style="text-align:center">결과 화면을 캡처해 두면 나중에 다시 볼 수 있어요.</div>
     <button class="go" style="background:#222" onclick="again()">다른 사람 사주 보기</button>
   </div>
-  <div class="foot">사주 풀이는 재미와 참고용 해석이며 결과를 보장하지 않아요.<br>@hyunwol_saju<br><span style="font-size:11px">상호 브랜드부니 · 대표 정재훈 · 사업자등록번호 654-06-02864 · 통신판매업 신고 2026-충북청주-0558 · 문의 카카오톡 채널 '사주현월'</span></div>
+  <div class="foot">사주 풀이는 재미와 참고용 해석이며 결과를 보장하지 않아요.<br>@hyunwol_saju<br><span style="font-size:11px">상호 브랜드부니 · 대표 정재훈 · 사업자등록번호 654-06-02864 · 통신판매업 신고 2026-충북청주-0558 · 문의 카카오톡 채널 '사주현월'<br><a href="policy.html" style="color:#888">이용약관 · 개인정보처리방침 · 환불정책</a></span></div>
 </div>
 
 <script>var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';var SRC=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,20);try{localStorage.removeItem('hw_me');}catch(e){}function track(k){try{fetch(APPS+'?ev='+k+'&src='+encodeURIComponent(SRC),{mode:'no-cors',credentials:'omit',keepalive:true});}catch(e){}}</script>
@@ -246,7 +247,7 @@ var AP_PROD='full';function openApply(pr){AP_PROD=pr||'full';var m=AP_PROD==='mo
 function sendApply(){var nm=$('apName').value.trim(),ph=$('apPhone').value.trim();if(!nm){alert('이름을 적어 주세요.');return;}if(ph.replace(/[^0-9]/g,'').length<9){alert('연락처를 확인해 주세요.');return;}if(!$('apAgree').checked){alert('정보 전달 동의에 체크해 주세요.');return;}
 var L=window.LAST||{};var b=new URLSearchParams({product:AP_PROD,lon:String(L.lon||''),agree:'yes',name:nm,phone:ph,email:$('apEmail').value.trim(),gender:L.gender||'',cal:L.cal||'',birth:L.birth||'',time:L.time||'',place:L.place||'',partner:$('apPartner').value.trim(),questions:$('apQ').value.trim(),src:SRC});
 $('apBtn').disabled=true;$('apBtn').textContent='보내는 중…';
-fetch(APPS,{method:'POST',mode:'no-cors',credentials:'omit',body:b}).catch(function(){}).finally(function(){var m=AP_PROD==='month';$('doneMsg').innerHTML='아래 계좌로 <b style="color:#fff">'+(m?'4,900원':'40,000원')+'</b>을 입금해 주세요. '+(m?'입금이 확인되면 결과 링크를 문자나 카카오톡으로 보내 드려요.':'입금이 확인되면 48시간 안에 PDF를 보내 드려요.');$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
+fetch(APPS,{method:'POST',mode:'no-cors',credentials:'omit',body:b}).catch(function(){}).finally(function(){var m=AP_PROD==='month';$('doneMsg').innerHTML='아래 계좌로 <b style="color:#fff">'+(m?'4,900원':'40,000원')+'</b>을 입금해 주세요. '+(m?'입금이 확인되면 결과 링크를 문자나 카카오톡으로 보내 드려요. 링크는 30일 동안 열려요.':'입금이 확인되면 48시간 안에 PDF를 보내 드려요.');$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
 function copyAcct(){var t='카카오뱅크 3333-03-0288195';try{navigator.clipboard.writeText(t).then(function(){alert('계좌번호를 복사했어요.');},function(){prompt('길게 눌러 복사해 주세요',t);});}catch(e){prompt('길게 눌러 복사해 주세요',t);}}
 </script>
 </body>
