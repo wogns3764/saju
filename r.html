@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>사주 현월 | 2027 가려진 달</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0a0a;color:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 60px}
+  .brand{color:#c81e28;font-weight:700;letter-spacing:1px;font-size:14px}
+  .moon{width:56px;height:56px;border-radius:50%;background:#e8e4d7;float:right}
+  h1{font-size:25px;margin:6px 0 4px}
+  .sub{color:#9a9a9a;font-size:14px;margin-bottom:18px}
+  .card{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:16px;padding:18px;margin-top:16px}
+  .card h2{font-size:18px;margin:0 0 10px}
+  .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .box{background:#161616;border-radius:12px;padding:12px}
+  .box .k{font-size:13px;color:#aaa}
+  .box .v{font-size:16px;font-weight:700;margin-top:4px;color:#ff4a55}
+  .mon{border-top:1px solid #222;padding:14px 0}
+  .mon:first-of-type{border-top:0}
+  .mh{display:flex;justify-content:space-between;align-items:baseline}
+  .mh b{font-size:17px}
+  .mh span{color:#888;font-size:13px}
+  .chips{margin:6px 0}
+  .chip{display:inline-block;font-size:12.5px;padding:3px 9px;border-radius:20px;margin:2px 4px 2px 0;background:#2a0b0e;color:#ff7a82;border:1px solid #4a1418}
+  .tip{font-size:14.5px;color:#ddd}
+  .tip2{font-size:13.5px;color:#999}
+  .note{color:#777;font-size:12.5px;margin-top:18px}
+  .cta{display:block;text-align:center;text-decoration:none;margin-top:14px;padding:15px;border-radius:12px;font-weight:700;font-size:16px;background:#f2f2f2;color:#0a0a0a}
+  .msg{background:#141414;border:1px solid #333;border-radius:14px;padding:22px;margin-top:30px;text-align:center}
+  .foot{color:#666;font-size:11.5px;margin-top:28px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="moon"></div>
+  <div class="brand">사주 현월</div>
+  <h1 id="title">2027 가려진 달</h1>
+  <div class="sub" id="sub">결과를 불러오는 중이에요…</div>
+  <div id="out"></div>
+  <div class="foot">사주 풀이는 재미와 참고용 해석이며 결과를 보장하지 않아요.<br>
+    상호 브랜드부니 · 대표 정재훈 · 사업자등록번호 654-06-02864<br>통신판매업 신고 2026-충북청주-0558 · 문의 카카오톡 채널 '사주현월'</div>
+</div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';
+var REL_TXT={"합":"배우자 자리가 2027년 글자와 합으로 묶여요. 인연이 생기거나 지금 관계가 한 단계 가까워지는 흐름으로 읽어요. 소개·모임 제안은 가볍게라도 응해 보세요.",
+ "반합":"배우자 자리가 2027년과 반합으로 손을 잡아요. 주변 사람을 통해 인연이 이어지기 쉬운 흐름으로 읽어요. 친구·동료가 건네는 자리를 눈여겨보세요.",
+ "충":"배우자 자리가 2027년과 충으로 부딪혀요. 이사·이직처럼 생활의 변화가 관계에도 영향을 주기 쉬운 흐름이라, 큰 결정은 서두르지 않는 편이 좋다고 봐요.",
+ "형":"배우자 자리가 2027년과 형으로 서로 긁혀요. 사소한 말이나 약속에서 오해가 생기기 쉬운 흐름이라, 감정이 올라올 땐 하루 두고 이야기하는 게 좋아요.",
+ "원진":"배우자 자리가 2027년과 원진으로 밀고 당겨요. 이유 없이 서운함이 쌓이기 쉬운 흐름이라, 마음을 말로 자주 확인하는 게 좋아요.",
+ "같은 글자":"배우자 자리와 같은 글자가 2027년에 들어와요. 관계에 대해 내가 원하는 게 또렷해지는 흐름으로 읽어요."};
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(msg){document.getElementById('sub').textContent='';document.getElementById('out').innerHTML='<div class="msg">'+msg+'</div>';}
+function months(list,tag){var a=list.filter(function(m){return m.tags.indexOf(tag)>=0}).map(function(m){return m.label==='1월'?'2028년 1월':m.label});return a.length?a.join(', '):'없음';}
+(function(){
+  var t=new URLSearchParams(location.search).get('t')||'';
+  if(t.length<16){show('링크가 올바르지 않아요.<br>받으신 링크 전체를 다시 눌러 주세요.');return;}
+  fetch(APPS+'?rep='+encodeURIComponent(t),{credentials:'omit'}).then(function(r){return r.json()}).then(function(d){
+    if(!d.ok){show(d.why==='unpaid'?'아직 입금 확인 전이에요.<br>확인되면 이 링크에서 바로 열려요.':'결과를 찾지 못했어요.<br>카카오톡 채널 \'사주현월\'로 문의해 주세요.');return;}
+    var b=String(d.birth).split('.').map(Number);var tm=d.time&&d.time!=='모름'?d.time.split(':').map(Number):null;
+    var r=computeSaju({gender:d.gender,year:b[0],month:b[1],day:b[2],hour:tm?tm[0]:null,minute:tm?tm[1]:0,calendar:String(d.cal).indexOf('음력')===0?'음력':'양력',leap:String(d.cal).indexOf('윤달')>=0,lon:Number(d.lon)||126.978,refYear:2027});
+    var ml=monthReport(r,d.gender,2027);var te=freeTeasers(r,d.gender,2027);var s=freeSummary(r);
+    document.getElementById('title').textContent=(d.name?d.name+'님의 ':'')+'2027 가려진 달';
+    document.getElementById('sub').textContent=d.cal+' '+d.birth+' · '+(tm?d.time:'시간 모름')+' · '+d.gender;
+    var pil=['시','일','월','년'].filter(function(k){return r.pillars[k]}).map(function(k){return k+'주 '+r.pillars[k].name}).join(' · ');
+    var h='';
+    h+='<div class="card"><h2>한눈에 보기</h2><div class="sum">'+
+      '<div class="box"><div class="k">💰 돈 들어오는 달</div><div class="v">'+months(ml,'money')+'</div></div>'+
+      '<div class="box"><div class="k">🤝 귀인이 들어오는 달</div><div class="v">'+months(ml,'gw')+'</div></div>'+
+      '<div class="box"><div class="k">💍 인연이 닿는 달</div><div class="v">'+months(ml,'love')+'</div></div>'+
+      '<div class="box"><div class="k">💼 이직·승진 움직이기 좋은 달</div><div class="v">'+months(ml,'job')+'</div></div></div>'+
+      (te.gYear?'<div class="tip" style="margin-top:12px">🤝 게다가 <b>2027년은 한 해 전체가 귀인의 해</b>예요. 도움을 청할 일은 올해 안에 꺼내 보세요.</div>':'')+
+      (te.rel?'<div class="tip" style="margin-top:12px">💍 '+REL_TXT[te.rel]+'</div>':'')+'</div>';
+    h+='<div class="card"><h2>달마다 흐름</h2>';
+    ml.forEach(function(m){var chips=m.tags.map(function(x){return{money:'💰 돈',gw:'🤝 귀인',love:'💍 인연',job:'💼 일'}[x]}).map(function(c){return'<span class="chip">'+c+'</span>'}).join('');
+      h+='<div class="mon"><div class="mh"><b>'+(m.label==='1월'?'2028년 1월':m.label)+' · '+m.gz+'월</b><span>'+m.range+'</span></div>'+(chips?'<div class="chips">'+chips+'</div>':'')+
+      '<div class="tip">'+esc(m.tip)+'</div>'+(m.tip2?'<div class="tip2">'+esc(m.tip2)+'</div>':'')+'</div>';});
+    h+='<div class="note">달은 양력 1일이 아니라 절기(절입일) 기준이에요. 날짜 옆 범위가 그 달의 실제 기간이에요.<br>원국: '+esc(pil)+'</div></div>';
+    h+='<div class="card"><h2>더 깊게 보고 싶다면</h2><div class="tip">타고난 사주 전체, 궁합, 궁금한 점 답변까지 담은 <b>종합 사주 풀이(PDF 30쪽 이상)</b>도 있어요.</div>'+
+      '<a class="cta" href="./?src=report">📕 종합 사주 풀이 보기</a></div>';
+    document.getElementById('out').innerHTML=h;
+  }).catch(function(){show('잠시 연결이 안 돼요. 조금 뒤 다시 열어 주세요.');});
+})();
+</script>
+</body>
+</html>

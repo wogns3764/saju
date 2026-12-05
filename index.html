@@ -118,22 +118,24 @@
       여기까지가 무료 풀이예요. <b>종합 사주 풀이</b>에서는 2027년 돈·일·연애 흐름, 달마다 좋은 시기,
       궁합, 궁금한 점 답변까지 PDF 30쪽 이상으로 정리해 드려요. (40,000원, 정보 받은 후 48시간 이내 발송)
     </div>
-    <button type="button" class="cta main" style="width:100%;border:0;font-family:inherit;cursor:pointer" onclick="openApply()">📕 가려진 달 전부 보기 · 종합 풀이 신청</button>
+    <button type="button" class="cta main" style="width:100%;border:0;font-family:inherit;cursor:pointer;background:#c81e28;color:#fff" onclick="openApply('month')">🔓 가려진 달 전부 보기 · 4,900원</button>
+    <div class="why" style="margin-top:6px">돈·귀인·인연·일 별이 뜨는 달을 12달 전부, 달마다 할 일까지 보여 드려요</div>
+    <button type="button" class="cta sub" style="width:100%;font-family:inherit;cursor:pointer;background:transparent" onclick="openApply('full')">📕 종합 사주 풀이 · 40,000원 (궁합 포함 PDF 30쪽)</button>
     <div id="apply" class="apply hide">
-      <h3>종합 사주 풀이 신청 · 40,000원</h3>
-      <div class="s2">궁합 포함 PDF 30쪽 이상 · 가려진 달 전부 + 궁금한 점 답변 · 입금 확인 후 48시간 안에 보내 드려요</div>
+      <h3 id="apTitle">종합 사주 풀이 신청 · 40,000원</h3>
+      <div class="s2" id="apDesc">궁합 포함 PDF 30쪽 이상 · 가려진 달 전부 + 궁금한 점 답변 · 입금 확인 후 48시간 안에 보내 드려요</div>
       <div class="apinfo" id="apInfo"></div>
       <label>이름 *</label><input id="apName" maxlength="20" placeholder="입금자명과 같게 적어 주세요">
       <label>연락처 (휴대폰) * — PDF를 카카오톡이나 문자로 보내 드려요</label><input id="apPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000">
-      <label>이메일 (선택 — 메일로도 받고 싶다면)</label><input id="apEmail" type="email" maxlength="60">
+      <div id="apFull"><label>이메일 (선택 — 메일로도 받고 싶다면)</label><input id="apEmail" type="email" maxlength="60">
       <label>궁합 볼 상대 (선택)</label><textarea id="apPartner" maxlength="300" placeholder="예: 홍길동 / 남 / 양력 1990.5.3 / 오전 7시 / 서울"></textarea>
-      <label>궁금한 점 (선택, 최대 5개)</label><textarea id="apQ" maxlength="1500" placeholder="예: 2027년에 이직해도 될까?"></textarea>
+      <label>궁금한 점 (선택, 최대 5개)</label><textarea id="apQ" maxlength="1500" placeholder="예: 2027년에 이직해도 될까?"></textarea></div>
       <div class="chk" style="align-items:flex-start"><input type="checkbox" id="apAgree" style="margin-top:4px"> <span>풀이를 위해 위 정보를 사주 현월에게 보내는 데 동의해요. 풀이에만 쓰고 발송 후 30일 안에 삭제해요.</span></div>
       <button type="button" class="go" id="apBtn" onclick="sendApply()">신청하기</button>
     </div>
     <div id="apDone" class="apply hide">
       <h3>✓ 신청이 접수됐어요</h3>
-      <div class="s2">아래 계좌로 <b style="color:#fff">40,000원</b>을 입금해 주세요. 입금이 확인되면 48시간 안에 PDF를 보내 드려요.</div>
+      <div class="s2" id="doneMsg">아래 계좌로 <b style="color:#fff">40,000원</b>을 입금해 주세요. 입금이 확인되면 48시간 안에 PDF를 보내 드려요.</div>
       <div class="acct">카카오뱅크<br>3333-03-0288195<br><span style="font-size:15px;font-weight:400">예금주 정*훈</span></div>
       <button type="button" class="btn2" onclick="copyAcct()">계좌번호 복사</button>
       <div class="s2" style="margin-top:10px">입금자명은 신청하신 이름으로 해 주세요. 궁금한 점은 카카오톡 채널 '사주현월'로 편하게 물어봐 주세요.</div>
@@ -145,7 +147,7 @@
     <div class="what" style="text-align:center">결과 화면을 캡처해 두면 나중에 다시 볼 수 있어요.</div>
     <button class="go" style="background:#222" onclick="again()">다른 사람 사주 보기</button>
   </div>
-  <div class="foot">사주 풀이는 재미와 참고용 해석이며 결과를 보장하지 않아요.<br>@hyunwol_saju</div>
+  <div class="foot">사주 풀이는 재미와 참고용 해석이며 결과를 보장하지 않아요.<br>@hyunwol_saju<br><span style="font-size:11px">상호 브랜드부니 · 대표 정재훈 · 사업자등록번호 654-06-02864 · 통신판매업 신고 2026-충북청주-0558 · 문의 카카오톡 채널 '사주현월'</span></div>
 </div>
 
 <script>var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';var SRC=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,20);try{localStorage.removeItem('hw_me');}catch(e){}function track(k){try{fetch(APPS+'?ev='+k+'&src='+encodeURIComponent(SRC),{mode:'no-cors',credentials:'omit',keepalive:true});}catch(e){}}</script>
@@ -209,7 +211,7 @@ $('f').onsubmit=e=>{
     r=computeSaju({gender:segVal.g,year:+$('yy').value,month:+$('mm').value,day:+$('dd').value,
       hour:$('unk').checked?null:+$('hh').value,minute:+$('mi').value,calendar:segVal.cal,leap:$('leap').checked,lon:+$('sgg').value,refYear:2027});
   }catch(err){alert(err.message);return;}
-  window.LAST={name:name==='내'?'':name,gender:segVal.g,cal:segVal.cal+($('leap').checked?'(윤달)':''),birth:$('yy').value+'.'+$('mm').value+'.'+$('dd').value,time:$('unk').checked?'모름':$('hh').value+':'+String($('mi').value).padStart(2,'0'),place:$('sido').value+' '+$('sgg').options[$('sgg').selectedIndex].text};
+  window.LAST={name:name==='내'?'':name,gender:segVal.g,cal:segVal.cal+($('leap').checked?'(윤달)':''),birth:$('yy').value+'.'+$('mm').value+'.'+$('dd').value,time:$('unk').checked?'모름':$('hh').value+':'+String($('mi').value).padStart(2,'0'),place:$('sido').value+' '+$('sgg').options[$('sgg').selectedIndex].text,lon:$('sgg').value};
   const s=freeSummary(r);
   $('rt').textContent=(name==='내'?'내':name+'님의')+' 사주';
   $('rs').textContent=`${segVal.cal} ${$('yy').value}.${$('mm').value}.${$('dd').value} ${$('unk').checked?'시간 모름':$('hh').value+':'+String($('mi').value).padStart(2,'0')} · ${segVal.g}`;
@@ -240,11 +242,11 @@ $('f').onsubmit=e=>{
 function again(){$('res').classList.add('hide');$('f').classList.remove('hide');window.scrollTo(0,0);}
 </script>
 <script>
-function openApply(){track('paid');var L=window.LAST||{};$('apInfo').textContent=(L.gender||'')+' · '+(L.cal||'')+' '+(L.birth||'')+' · '+(L.time==='모름'?'시간 모름':(L.time||''))+' · '+(L.place||'');if(L.name&&!$('apName').value)$('apName').value=L.name;$('apply').classList.remove('hide');$('apply').scrollIntoView({behavior:'smooth',block:'start'});}
+var AP_PROD='full';function openApply(pr){AP_PROD=pr||'full';var m=AP_PROD==='month';$('apTitle').textContent=m?'2027 가려진 달 전부 공개 · 4,900원':'종합 사주 풀이 신청 · 40,000원';$('apDesc').textContent=m?'돈·귀인·인연·일 별이 뜨는 달 12달 전부 + 달마다 할 일 · 입금 확인 후 결과 링크를 문자/카톡으로 보내 드려요':'궁합 포함 PDF 30쪽 이상 · 가려진 달 전부 + 궁금한 점 답변 · 입금 확인 후 48시간 안에 보내 드려요';$('apFull').style.display=m?'none':'block';$('apply').classList.add('hide');$('apDone').classList.add('hide');track('paid');var L=window.LAST||{};$('apInfo').textContent=(L.gender||'')+' · '+(L.cal||'')+' '+(L.birth||'')+' · '+(L.time==='모름'?'시간 모름':(L.time||''))+' · '+(L.place||'');if(L.name&&!$('apName').value)$('apName').value=L.name;$('apply').classList.remove('hide');$('apply').scrollIntoView({behavior:'smooth',block:'start'});}
 function sendApply(){var nm=$('apName').value.trim(),ph=$('apPhone').value.trim();if(!nm){alert('이름을 적어 주세요.');return;}if(ph.replace(/[^0-9]/g,'').length<9){alert('연락처를 확인해 주세요.');return;}if(!$('apAgree').checked){alert('정보 전달 동의에 체크해 주세요.');return;}
-var L=window.LAST||{};var b=new URLSearchParams({agree:'yes',name:nm,phone:ph,email:$('apEmail').value.trim(),gender:L.gender||'',cal:L.cal||'',birth:L.birth||'',time:L.time||'',place:L.place||'',partner:$('apPartner').value.trim(),questions:$('apQ').value.trim(),src:SRC});
+var L=window.LAST||{};var b=new URLSearchParams({product:AP_PROD,lon:String(L.lon||''),agree:'yes',name:nm,phone:ph,email:$('apEmail').value.trim(),gender:L.gender||'',cal:L.cal||'',birth:L.birth||'',time:L.time||'',place:L.place||'',partner:$('apPartner').value.trim(),questions:$('apQ').value.trim(),src:SRC});
 $('apBtn').disabled=true;$('apBtn').textContent='보내는 중…';
-fetch(APPS,{method:'POST',mode:'no-cors',credentials:'omit',body:b}).catch(function(){}).finally(function(){$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
+fetch(APPS,{method:'POST',mode:'no-cors',credentials:'omit',body:b}).catch(function(){}).finally(function(){var m=AP_PROD==='month';$('doneMsg').innerHTML='아래 계좌로 <b style="color:#fff">'+(m?'4,900원':'40,000원')+'</b>을 입금해 주세요. '+(m?'입금이 확인되면 결과 링크를 문자나 카카오톡으로 보내 드려요.':'입금이 확인되면 48시간 안에 PDF를 보내 드려요.');$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
 function copyAcct(){var t='카카오뱅크 3333-03-0288195';try{navigator.clipboard.writeText(t).then(function(){alert('계좌번호를 복사했어요.');},function(){prompt('길게 눌러 복사해 주세요',t);});}catch(e){prompt('길게 눌러 복사해 주세요',t);}}
 </script>
 </body>

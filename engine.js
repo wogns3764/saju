@@ -105,4 +105,19 @@ function freeTeasers(r,gender,refYear=2027){
   const spouseMonths=months.filter(m=>spouseStar.includes(m.sg)||spouseStar.includes(m.bg)||relWith(dayBr,m.br)==="합").length;
   return {money,job,gMonths,gYear,rel,dayBr:BR_FULL[dayBr]+"("+BRANCHES_H[dayBr]+")",yearBr:BR_FULL[yb]+"("+BRANCHES_H[yb]+")",spouseMonths,refYear};
 }
-if(typeof module!=="undefined")module.exports={computeSaju,freeSummary,freeTeasers};
+// 4,900원 '2027 가려진 달 전부 공개' 리포트 (계산된 사실만 사용)
+const TIP={"비견":"혼자 끌어안던 일을 같이 할 사람을 찾기 좋은 달","겁재":"경쟁이 붙기 쉬운 달. 돈 약속은 글로 남겨 둘 것","식신":"꾸준히 만들어 온 결과물을 보여 주기 좋은 달","상관":"새 아이디어를 말로 꺼내기 좋은 달. 말이 앞서지 않게만","편재":"바깥 기회·부수입 제안을 살펴보기 좋은 달","정재":"고정 수입·저축·가계부를 다지기 좋은 달","편관":"책임이 커지는 달. 무리한 약속은 줄일 것","정관":"평가·면접·계약처럼 공식적인 일을 하기 좋은 달","편인":"새 공부·자격증을 시작하기 좋은 달","정인":"문서·계약·도움 요청이 잘 풀리는 달"};
+function monthReport(r,gender,refYear=2027){
+  const ys=((refYear-4)%60+60)%60%10;const gw=CHEONEUL[r.ds];const dayBr=BRANCHES.indexOf(r.pillars["일"].name[1]);
+  const spouse=gender==="여"?["정관","편관"]:["정재","편재"];
+  const ip=TERMS.findIndex(t=>t[1]===2&&new Date(t[0]*60000).getUTCFullYear()===refYear);
+  const fmt=m=>{const d=new Date((m+540)*60000);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()};
+  const out=[];
+  for(let i=0;i<12;i++){const st=(ys%5*2+2+i)%10,br=(2+i)%12;const sg=tenGod(r.ds,st),bg=tenGod(r.ds,BRANCH_MAIN[br]);
+    const start=TERMS[ip+i][0],end=TERMS[ip+i+1][0]-1440;
+    const tags=[];if(sg==="편재"||sg==="정재"||bg==="편재"||bg==="정재")tags.push("money");if(gw.includes(br))tags.push("gw");
+    const rel=relWith(dayBr,br);if(spouse.includes(sg)||spouse.includes(bg)||rel==="합")tags.push("love");if(sg==="편관"||sg==="정관"||bg==="편관"||bg==="정관")tags.push("job");
+    out.push({label:MON_NAME[i],range:fmt(start)+"~"+fmt(end),gz:gzName((function(){for(let k=0;k<60;k++)if(k%10===st&&k%12===br)return k})()),gzH:gzName((function(){for(let k=0;k<60;k++)if(k%10===st&&k%12===br)return k})(),true),sg,bg,tags,rel,tip:TIP[sg],tip2:sg!==bg?TIP[bg]:""});}
+  return out;
+}
+if(typeof module!=="undefined")module.exports={computeSaju,freeSummary,freeTeasers,monthReport};
