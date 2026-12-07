@@ -31,6 +31,20 @@
   .note{color:#777;font-size:12.5px;margin-top:18px}
   .cta{display:block;text-align:center;text-decoration:none;margin-top:14px;padding:15px;border-radius:12px;font-weight:700;font-size:16px;background:#f2f2f2;color:#0a0a0a}
   .msg{background:#141414;border:1px solid #333;border-radius:14px;padding:22px;margin-top:30px;text-align:center}
+  .cal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+  .cc{background:#161616;border:1px solid #222;border-radius:10px;padding:6px 2px;text-align:center}
+  .cc.star{border-color:#c81e28}
+  .cc.care{border-color:#d9b35b}
+  .cm{font-size:12px;color:#bbb}
+  .ci{font-size:13px;min-height:18px}
+  .legend{font-size:11.5px;color:#888;margin-top:8px}
+  .rank{padding:10px 0;border-top:1px solid #222}
+  .rank:first-of-type{border-top:0}
+  .rank .no{display:inline-block;width:22px;height:22px;border-radius:50%;background:#c81e28;color:#fff;text-align:center;font-size:13px;line-height:22px;margin-right:6px}
+  .carebox .no{background:#d9b35b;color:#111}
+  .rg{color:#888;font-size:12.5px}
+  .do{font-size:13.5px;color:#9fd3a5;margin-top:6px}
+  .dont{font-size:13.5px;color:#e39a9a}
   .foot{color:#666;font-size:11.5px;margin-top:28px;text-align:center;line-height:1.7}
 </style>
 </head>
@@ -46,6 +60,7 @@
 </div>
 <script src="data.js"></script>
 <script src="engine.js"></script>
+<script src="report.js"></script>
 <script>
 var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';
 var REL_TXT={"합":"배우자 자리가 2027년 글자와 합으로 묶여요. 인연이 생기거나 지금 관계가 한 단계 가까워지는 흐름으로 읽어요. 소개·모임 제안은 가볍게라도 응해 보세요.",
@@ -69,19 +84,31 @@ function months(list,tag){var a=list.filter(function(m){return m.tags.indexOf(ta
     document.getElementById('title').textContent=(d.name?d.name+'님의 ':'')+'2027 가려진 달';
     document.getElementById('sub').textContent=d.cal+' '+d.birth+' · '+(tm?d.time:'시간 모름')+' · '+d.gender;
     var pil=['시','일','월','년'].filter(function(k){return r.pillars[k]}).map(function(k){return k+'주 '+r.pillars[k].name}).join(' · ');
+    var R=buildReport(r,d.gender,ml,2027);var ML=function(l){return l==='1월'?'2028년 1월':l};var ICON={money:'💰',gw:'🤝',love:'💍',job:'💼'};
     var h='';
     h+='<div class="card"><h2>한눈에 보기</h2><div class="sum">'+
       '<div class="box"><div class="k">💰 돈 들어오는 달</div><div class="v">'+months(ml,'money')+'</div></div>'+
       '<div class="box"><div class="k">🤝 귀인이 들어오는 달</div><div class="v">'+months(ml,'gw')+'</div></div>'+
       '<div class="box"><div class="k">💍 인연이 닿는 달</div><div class="v">'+months(ml,'love')+'</div></div>'+
       '<div class="box"><div class="k">💼 이직·승진 움직이기 좋은 달</div><div class="v">'+months(ml,'job')+'</div></div></div>'+
+      '<div class="cal">'+ml.map(function(m){var star=R.best.some(function(x){return x.m===m}),care=R.care.m===m;return '<div class="cc'+(star?' star':'')+(care?' care':'')+'"><div class="cm">'+(m.label==='1월'?'1월*':m.label)+'</div><div class="ci">'+(m.tags.map(function(t){return ICON[t]}).join('')||'·')+'</div></div>'}).join('')+'</div>'+
+      '<div class="legend">💰돈 🤝귀인 💍인연 💼일 · <span style="color:#ff4a55">빨간 테두리</span> 베스트 달 · <span style="color:#d9b35b">노란 테두리</span> 조심할 달 · *2028년 1월</div>'+
       (te.gYear?'<div class="tip" style="margin-top:12px">🤝 게다가 <b>2027년은 한 해 전체가 귀인의 해</b>예요. 도움을 청할 일은 올해 안에 꺼내 보세요.</div>':'')+
       (te.rel?'<div class="tip" style="margin-top:12px">💍 '+REL_TXT[te.rel]+'</div>':'')+'</div>';
+    h+='<div class="card"><h2>2027년 한 해 총평</h2>'+
+      '<div class="tip"><b>겉 흐름 · '+esc(R.year.sg)+'</b><br>'+esc(R.year.top)+'</div>'+
+      '<div class="tip" style="margin-top:10px"><b>속 흐름 · '+esc(R.year.bg)+'</b><br>'+esc(R.year.bot)+'</div>'+
+      (R.year.rel&&!te.rel?'<div class="tip" style="margin-top:10px"><b>배우자 자리</b><br>'+esc(R.year.rel)+'</div>':'')+
+      '<div class="tip2" style="margin-top:10px">2027 정미(丁未)년의 위 글자 정화와 아래 미토가 내 일간에게 어떤 별인지로 본 흐름이에요.</div></div>';
+    h+='<div class="card"><h2>올해의 달</h2>'+R.best.map(function(x,k){return '<div class="rank"><span class="no">'+(k+1)+'</span><b>'+ML(x.m.label)+'</b> <span class="rg">'+x.m.range+'</span><div class="tip">'+esc(x.why)+'. '+esc(x.todo)+'에 쓰면 좋아요.</div></div>'}).join('')+
+      '<div class="rank carebox"><span class="no">!</span><b>'+ML(R.care.m.label)+'</b> <span class="rg">'+R.care.m.range+'</span><div class="tip">'+esc(R.care.why)+'</div></div></div>';
+    h+='<div class="card"><h2>계절별 흐름</h2>'+R.seasons.map(function(s){var t=Object.keys(s.tags).map(function(k){return ICON[k]+s.tags[k]}).join(' ');return '<div class="mon"><div class="mh"><b>'+s.name+'</b><span>'+s.range+'</span></div>'+(t?'<div class="chips">'+t+'</div>':'')+'<div class="tip">'+esc(s.txt)+'</div></div>'}).join('')+'</div>';
     h+='<div class="card"><h2>달마다 흐름</h2>';
-    ml.forEach(function(m){var chips=m.tags.map(function(x){return{money:'💰 돈',gw:'🤝 귀인',love:'💍 인연',job:'💼 일'}[x]}).map(function(c){return'<span class="chip">'+c+'</span>'}).join('');
-      h+='<div class="mon"><div class="mh"><b>'+(m.label==='1월'?'2028년 1월':m.label)+' · '+m.gz+'월</b><span>'+m.range+'</span></div>'+(chips?'<div class="chips">'+chips+'</div>':'')+
-      '<div class="tip">'+esc(m.tip)+'</div>'+(m.tip2?'<div class="tip2">'+esc(m.tip2)+'</div>':'')+'</div>';});
-    h+='<div class="note">달은 양력 1일이 아니라 절기(절입일) 기준이에요. 날짜 옆 범위가 그 달의 실제 기간이에요. 이 링크는 신청일로부터 30일 동안 열려요. 필요하면 화면을 캡처해 두세요.<br>원국: '+esc(pil)+'</div></div>';
+    R.months.forEach(function(x){var m=x.m;var chips=m.tags.map(function(t){return{money:'💰 돈',gw:'🤝 귀인',love:'💍 인연',job:'💼 일'}[t]}).map(function(c){return'<span class="chip">'+c+'</span>'}).join('');
+      h+='<div class="mon"><div class="mh"><b>'+ML(m.label)+' · '+m.gz+'월</b><span>'+m.range+'</span></div>'+(chips?'<div class="chips">'+chips+'</div>':'')+
+      '<div class="tip">'+esc(x.out)+'이에요. '+esc(x.inn)+'</div>'+(x.relTxt?'<div class="tip" style="margin-top:4px">💍 '+esc(x.relTxt)+'</div>':'')+
+      '<div class="do">✔ 할 일: '+esc(x.todo)+'</div><div class="dont">✕ 피할 일: '+esc(x.avoid)+'</div></div>';});
+    h+='<div class="note">달은 양력 1일이 아니라 절기(절입일) 기준이에요. 날짜 옆 범위가 그 달의 실제 기간이에요. 위 글자(천간)는 겉으로 드러나는 흐름, 아래 글자(지지)는 속과 생활에서 움직이는 흐름으로 읽었어요. 이 링크는 신청일로부터 30일 동안 열려요. 필요하면 화면을 캡처해 두세요.<br>원국: '+esc(pil)+'</div></div>';
     h+='<div class="card"><h2>더 깊게 보고 싶다면</h2><div class="tip">타고난 사주 전체, 궁합, 궁금한 점 답변까지 담은 <b>종합 사주 풀이(PDF 30쪽 이상)</b>도 있어요.</div>'+
       '<a class="cta" href="./?src=report">📕 종합 사주 풀이 보기</a></div>';
     document.getElementById('out').innerHTML=h;
