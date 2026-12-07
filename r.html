@@ -60,8 +60,9 @@ function months(list,tag){var a=list.filter(function(m){return m.tags.indexOf(ta
 (function(){
   var t=new URLSearchParams(location.search).get('t')||'';
   if(t.length<16){show('링크가 올바르지 않아요.<br>받으신 링크 전체를 다시 눌러 주세요.');return;}
-  fetch(APPS+'?rep='+encodeURIComponent(t),{credentials:'omit'}).then(function(r){return r.json()}).then(function(d){
-    if(!d.ok){show(d.why==='unpaid'?'아직 입금 확인 전이에요.<br>확인되면 이 링크에서 바로 열려요.':'결과를 찾지 못했어요.<br>카카오톡 채널 \'사주현월\'로 문의해 주세요.');return;}
+  var tries=0;(function load(){fetch(APPS+'?rep='+encodeURIComponent(t),{credentials:'omit'}).then(function(r){return r.json()}).then(function(d){
+    if(!d.ok&&d.why==='unpaid'&&tries<8){tries++;show('결제를 확인하고 있어요…<br>잠시만 기다려 주세요.');setTimeout(load,4000);return;}
+    if(!d.ok){show(d.why==='unpaid'?'아직 결제(입금) 확인 전이에요.<br>확인되면 이 링크에서 바로 열려요.':'결과를 찾지 못했어요.<br>카카오톡 채널 \'사주현월\'로 문의해 주세요.');return;}
     var b=String(d.birth).split('.').map(Number);var tm=d.time&&d.time!=='모름'?d.time.split(':').map(Number):null;
     var r=computeSaju({gender:d.gender,year:b[0],month:b[1],day:b[2],hour:tm?tm[0]:null,minute:tm?tm[1]:0,calendar:String(d.cal).indexOf('음력')===0?'음력':'양력',leap:String(d.cal).indexOf('윤달')>=0,lon:Number(d.lon)||126.978,refYear:2027});
     var ml=monthReport(r,d.gender,2027);var te=freeTeasers(r,d.gender,2027);var s=freeSummary(r);
@@ -84,7 +85,7 @@ function months(list,tag){var a=list.filter(function(m){return m.tags.indexOf(ta
     h+='<div class="card"><h2>더 깊게 보고 싶다면</h2><div class="tip">타고난 사주 전체, 궁합, 궁금한 점 답변까지 담은 <b>종합 사주 풀이(PDF 30쪽 이상)</b>도 있어요.</div>'+
       '<a class="cta" href="./?src=report">📕 종합 사주 풀이 보기</a></div>';
     document.getElementById('out').innerHTML=h;
-  }).catch(function(){show('잠시 연결이 안 돼요. 조금 뒤 다시 열어 주세요.');});
+  }).catch(function(){show('잠시 연결이 안 돼요. 조금 뒤 다시 열어 주세요.');});})();
 })();
 </script>
 </body>

@@ -137,6 +137,8 @@
     <div id="apDone" class="apply hide">
       <h3>✓ 신청이 접수됐어요</h3>
       <div class="s2" id="doneMsg">아래 계좌로 <b style="color:#fff">40,000원</b>을 입금해 주세요. 입금이 확인되면 48시간 안에 PDF를 보내 드려요.</div>
+      <a id="payBtn" class="cta" style="display:none;background:#c81e28;color:#fff" onclick="track('payapp')">💳 카드 · 카카오페이로 결제하기</a>
+      <div id="orAcct" class="s2" style="display:none;margin-top:12px">계좌이체가 편하면 아래 계좌로 입금해도 돼요.</div>
       <div class="acct">카카오뱅크<br>3333-03-0288195<br><span style="font-size:15px;font-weight:400">예금주 정*훈</span></div>
       <button type="button" class="btn2" onclick="copyAcct()">계좌번호 복사</button>
       <div class="s2" style="margin-top:10px">입금자명은 신청하신 이름으로 해 주세요. 궁금한 점은 카카오톡 채널 '사주현월'로 편하게 물어봐 주세요.</div>
@@ -247,7 +249,7 @@ var AP_PROD='full';function openApply(pr){AP_PROD=pr||'full';var m=AP_PROD==='mo
 function sendApply(){var nm=$('apName').value.trim(),ph=$('apPhone').value.trim();if(!nm){alert('이름을 적어 주세요.');return;}if(ph.replace(/[^0-9]/g,'').length<9){alert('연락처를 확인해 주세요.');return;}if(!$('apAgree').checked){alert('정보 전달 동의에 체크해 주세요.');return;}
 var L=window.LAST||{};var b=new URLSearchParams({product:AP_PROD,lon:String(L.lon||''),agree:'yes',name:nm,phone:ph,email:$('apEmail').value.trim(),gender:L.gender||'',cal:L.cal||'',birth:L.birth||'',time:L.time||'',place:L.place||'',partner:$('apPartner').value.trim(),questions:$('apQ').value.trim(),src:SRC});
 $('apBtn').disabled=true;$('apBtn').textContent='보내는 중…';
-fetch(APPS,{method:'POST',mode:'no-cors',credentials:'omit',body:b}).catch(function(){}).finally(function(){var m=AP_PROD==='month';$('doneMsg').innerHTML='아래 계좌로 <b style="color:#fff">'+(m?'4,900원':'40,000원')+'</b>을 입금해 주세요. '+(m?'입금이 확인되면 결과 링크를 문자나 카카오톡으로 보내 드려요. 링크는 30일 동안 열려요.':'입금이 확인되면 48시간 안에 PDF를 보내 드려요.');$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
+var PAYURL='';fetch(APPS,{method:'POST',credentials:'omit',body:b}).then(function(r){return r.json();}).then(function(j){PAYURL=(j&&j.payurl)||'';}).catch(function(){}).finally(function(){var m=AP_PROD==='month',amt=(m?'4,900원':'40,000원');if(PAYURL){$('payBtn').href=PAYURL;$('payBtn').style.display='block';$('orAcct').style.display='block';$('doneMsg').innerHTML='<b style="color:#fff">'+amt+'</b> 결제만 하면 끝이에요. '+(m?'결제가 끝나면 결과가 바로 열려요. 링크는 30일 동안 열려요.':'결제가 확인되면 48시간 안에 PDF를 보내 드려요. 그 전에 가려진 달 결과는 바로 열려요.');}else{$('payBtn').style.display='none';$('orAcct').style.display='none';$('doneMsg').innerHTML='아래 계좌로 <b style="color:#fff">'+amt+'</b>을 입금해 주세요. '+(m?'입금이 확인되면 결과 링크를 문자나 카카오톡으로 보내 드려요. 링크는 30일 동안 열려요.':'입금이 확인되면 48시간 안에 PDF를 보내 드려요.');}$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
 function copyAcct(){var t='카카오뱅크 3333-03-0288195';try{navigator.clipboard.writeText(t).then(function(){alert('계좌번호를 복사했어요.');},function(){prompt('길게 눌러 복사해 주세요',t);});}catch(e){prompt('길게 눌러 복사해 주세요',t);}}
 </script>
 </body>
