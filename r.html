@@ -61,6 +61,7 @@
 <script src="data.js"></script>
 <script src="engine.js"></script>
 <script src="report.js"></script>
+<script src="love.js"></script>
 <script>
 var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';
 var REL_TXT={"합":"배우자 자리가 2027년 글자와 합으로 묶여요. 인연이 생기거나 지금 관계가 한 단계 가까워지는 흐름으로 읽어요. 소개·모임 제안은 가볍게라도 응해 보세요.",
@@ -81,11 +82,26 @@ function months(list,tag){var a=list.filter(function(m){return m.tags.indexOf(ta
     var b=String(d.birth).split('.').map(Number);var tm=d.time&&d.time!=='모름'?d.time.split(':').map(Number):null;
     var r=computeSaju({gender:d.gender,year:b[0],month:b[1],day:b[2],hour:tm?tm[0]:null,minute:tm?tm[1]:0,calendar:String(d.cal).indexOf('음력')===0?'음력':'양력',leap:String(d.cal).indexOf('윤달')>=0,lon:Number(d.lon)||126.978,refYear:2027});
     var ml=monthReport(r,d.gender,2027);var te=freeTeasers(r,d.gender,2027);var s=freeSummary(r);
-    document.getElementById('title').textContent=(d.name?d.name+'님의 ':'')+'2027 가려진 달';
+    var isLove=/연애|종합/.test(d.product||''),isFull=/종합/.test(d.product||'');
+    document.getElementById('title').textContent=(d.name?d.name+'님의 ':'')+(isLove?'2027 연애·인연 풀이':'2027 가려진 달');document.title='사주 현월 | '+(isLove?'2027 연애·인연 풀이':'2027 가려진 달');
     document.getElementById('sub').textContent=d.cal+' '+d.birth+' · '+(tm?d.time:'시간 모름')+' · '+d.gender;
     var pil=['시','일','월','년'].filter(function(k){return r.pillars[k]}).map(function(k){return k+'주 '+r.pillars[k].name}).join(' · ');
     var R=buildReport(r,d.gender,ml,2027);var ML=function(l){return l==='1월'?'2028년 1월':l};var ICON={money:'💰',gw:'🤝',love:'💍',job:'💼'};
     var h='';
+    if(isLove){var LV=buildLove(r,d.gender,ml);var MLB=function(l){return l==='1월'?'2028년 1월':l};
+      h+='<div class="card"><h2>💍 이 풀이를 읽는 법</h2><div class="tip">'+esc(LV.read)+'</div></div>';
+      h+='<div class="card"><h2>내 연애 스타일 · '+esc(LV.dayStem)+' 일간</h2><div class="tip">'+esc(LV.style)+'</div><div class="tip" style="margin-top:10px">'+esc(LV.dom)+'</div></div>';
+      h+='<div class="card"><h2>배우자 자리와 배우자 별</h2><div class="tip"><b>배우자 자리(일지) · '+esc(LV.dayBr)+'</b><br>'+esc(LV.seat)+'</div>'+
+        '<div class="tip" style="margin-top:10px"><b>배우자 별</b><br>'+esc(LV.star)+(LV.pos?' '+esc(LV.pos):'')+'</div>'+
+        '<div class="tip" style="margin-top:10px"><b>도화(매력) 글자</b><br>'+esc(LV.dohwa)+'</div></div>';
+      h+='<div class="card"><h2>2027년 연애 흐름</h2><div class="tip"><b>겉 흐름 · 정화</b><br>'+esc(LV.year.top)+'</div><div class="tip" style="margin-top:10px"><b>생활 흐름 · 미토</b><br>'+esc(LV.year.bot)+'</div><div class="tip" style="margin-top:10px"><b>배우자 자리</b><br>'+esc(LV.year.rel)+'</div></div>';
+      h+='<div class="card"><h2>인연이 움직이는 달</h2>'+LV.good.map(function(x,k){return '<div class="rank"><span class="no">'+(k+1)+'</span><b>'+MLB(x.m.label)+'</b> <span class="rg">'+x.m.range+'</span><div class="tip">'+esc(x.why)+'이에요.</div><div class="do">솔로라면: '+esc(x.solo)+'.</div><div class="do">연애 중이라면: '+esc(x.couple)+'.</div>'+(x.note?'<div class="tip2" style="margin-top:4px">'+esc(x.note)+'</div>':'')+'</div>'}).join('')+'</div>';
+      h+='<div class="card"><h2>조심할 달</h2>'+(LV.care.length?LV.care.map(function(x){return '<div class="rank carebox"><span class="no">!</span><b>'+MLB(x.m.label)+'</b> <span class="rg">'+x.m.range+'</span><div class="tip">'+esc(x.txt)+'</div></div>'}).join(''):'<div class="tip">2027년엔 배우자 자리와 크게 부딪히는 달이 없어요. 평소처럼 대화를 자주 나누면 충분해요.</div>')+'</div>';
+      h+='<div class="card"><h2>계절별 연애 온도</h2>'+LV.seasons.map(function(s){return '<div class="mon"><div class="mh"><b>'+s.name+' '+({hot:'🔥',warm:'🌤',calm:'🌙'}[s.lvl])+'</b><span>'+s.range+'</span></div><div class="tip">'+esc(s.txt)+'</div></div>'}).join('')+'</div>';
+      h+='<div class="card"><h2>나와 잘 맞는 상대</h2>'+LV.compat.map(function(c){return '<div class="tip" style="margin-bottom:10px">'+esc(c)+'</div>'}).join('')+'<div class="tip2">상대의 일간·일지는 무료 풀이 화면에 상대 생년월일을 넣으면 \'일주\' 칸에서 확인할 수 있어요. 두 글자만 본 간단 궁합이라, 두 사람 사주 전체를 보는 궁합은 종합 풀이에서 다뤄요.</div></div>';
+      h+='<div class="card"><h2>2027 연애 한 줄 정리</h2><div class="do">'+esc(LV.sum.solo)+'</div><div class="do" style="margin-top:6px">'+esc(LV.sum.couple)+'</div><div class="tip2" style="margin-top:10px">좋은 달은 인연이 움직이기 쉬운 때라는 뜻이고, 만남·재회·결혼을 보장하지는 않아요.</div></div>';
+      h+='<div class="card" style="text-align:center"><h2>🔓 함께 열린 결과 · 2027 가려진 달 전체</h2><div class="tip">아래부터는 돈·귀인·인연·일이 움직이는 12달 전체 흐름이에요.</div></div>';
+    }
     h+='<div class="card"><h2>한눈에 보기</h2><div class="sum">'+
       '<div class="box"><div class="k">💰 돈 들어오는 달</div><div class="v">'+months(ml,'money')+'</div></div>'+
       '<div class="box"><div class="k">🤝 귀인이 들어오는 달</div><div class="v">'+months(ml,'gw')+'</div></div>'+
@@ -109,7 +125,7 @@ function months(list,tag){var a=list.filter(function(m){return m.tags.indexOf(ta
       '<div class="tip">'+esc(x.out)+'이에요. '+esc(x.inn)+'</div>'+(x.relTxt?'<div class="tip" style="margin-top:4px">💍 '+esc(x.relTxt)+'</div>':'')+
       '<div class="do">✔ 할 일: '+esc(x.todo)+'</div><div class="dont">✕ 피할 일: '+esc(x.avoid)+'</div></div>';});
     h+='<div class="note">달은 양력 1일이 아니라 절기(절입일) 기준이에요. 날짜 옆 범위가 그 달의 실제 기간이에요. 위 글자(천간)는 겉으로 드러나는 흐름, 아래 글자(지지)는 속과 생활에서 움직이는 흐름으로 읽었어요. 이 링크는 신청일로부터 30일 동안 열려요. 필요하면 화면을 캡처해 두세요.<br>원국: '+esc(pil)+'</div></div>';
-    h+='<div class="card"><h2>더 깊게 보고 싶다면</h2><div class="tip">타고난 사주 전체, 궁합, 궁금한 점 답변까지 담은 <b>종합 사주 풀이(PDF 30쪽 이상)</b>도 있어요.</div>'+
+    if(!isFull)h+='<div class="card"><h2>더 깊게 보고 싶다면</h2>'+(isLove?'':'<div class="tip">내 연애 스타일, 배우자 자리, 인연이 움직이는 달과 조심할 달을 따로 정리한 <b>2027 연애·인연 풀이(19,800원)</b>도 있어요. 무료 풀이 화면 아래에서 신청할 수 있어요.</div><a class="cta" href="./?src=report_love">💍 연애·인연 풀이 보기</a>')+'<div style="height:10px"></div><div class="tip">타고난 사주 전체, 궁합, 궁금한 점 답변까지 담은 <b>종합 사주 풀이(PDF 30쪽 이상)</b>도 있어요.</div>'+
       '<a class="cta" href="./?src=report">📕 종합 사주 풀이 보기</a></div>';
     document.getElementById('out').innerHTML=h;
   }).catch(function(){show('잠시 연결이 안 돼요. 조금 뒤 다시 열어 주세요.');});})();

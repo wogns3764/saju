@@ -62,6 +62,8 @@
   .blur{display:inline-block;filter:blur(5px);color:#ddd;user-select:none;margin-left:4px}
   .lk{color:#999;font-size:13px;margin-top:3px}
   .why{color:#aaa;font-size:13px;text-align:center;margin-top:10px}
+.peek{background:#111;border:1px solid #333;border-radius:16px;padding:18px;margin-top:14px;font-size:15px;line-height:1.7}.peek:empty{display:none}
+.peek .pk{color:#ff7a82;font-size:12.5px;font-weight:700}.peek .pd{color:#9fd3a5;font-size:14px;margin-top:6px}.peek .pa{color:#e39a9a;font-size:14px}.peek .pm{color:#aaa;font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -113,20 +115,21 @@
       </section>
       <div class="warn" id="warn"></div>
     </div>
+    <a class="cta sub" onclick="track('ch')" href="https://pf.kakao.com/_ZSQLn/friend" target="_blank" rel="noopener" style="margin-top:14px">🌙 카카오 채널 추가하고 새 풀이 소식 받기</a>
     <div class="lock" id="lock"></div>
-    <div class="what">
-      여기까지가 무료 풀이예요. <b>종합 사주 풀이</b>에서는 2027년 돈·일·연애 흐름, 달마다 좋은 시기,
-      궁합, 궁금한 점 답변까지 PDF 30쪽 이상으로 정리해 드려요. (40,000원, 정보 받은 후 48시간 이내 발송)
-    </div>
-    <button type="button" class="cta main" style="width:100%;border:0;font-family:inherit;cursor:pointer;background:#c81e28;color:#fff" onclick="openApply('month')">🔓 가려진 달 전부 보기 · 4,900원</button>
-    <div class="why" style="margin-top:6px">돈·귀인·인연·일 별이 뜨는 달을 12달 전부, 달마다 할 일까지 보여 드려요</div>
+    <div class="peek" id="peek"></div>
+    <button type="button" class="cta main" style="width:100%;border:0;font-family:inherit;cursor:pointer;background:#c81e28;color:#fff" onclick="openApply('month')">🔓 나머지 달 전부 보기 · 4,900원</button>
+    <div class="why" style="margin-top:6px">2027 한 해 총평 + 베스트 3달·조심할 달 + 12달 할 일·피할 일 · 결제하면 바로 열려요</div>
+    <button type="button" class="cta sub" style="width:100%;font-family:inherit;cursor:pointer;background:transparent;border-color:#c81e28" onclick="openApply('love')">💍 2027 연애·인연 풀이 · 19,800원</button>
+    <div class="why" style="margin-top:6px">내 연애 스타일 · 배우자 자리 · 인연이 움직이는 달과 조심할 달 · 잘 맞는 상대 + 가려진 달 전부 포함 · 결제하면 바로 열려요</div>
     <button type="button" class="cta sub" style="width:100%;font-family:inherit;cursor:pointer;background:transparent" onclick="openApply('full')">📕 종합 사주 풀이 · 40,000원 (궁합 포함 PDF 30쪽)</button>
+    <div class="why" style="margin-top:6px">사람이 직접 검토해 쓰는 30쪽 PDF · 두 사람 궁합 · 궁금한 점 답변 · 48시간 안에 발송</div>
     <div id="apply" class="apply hide">
       <h3 id="apTitle">종합 사주 풀이 신청 · 40,000원</h3>
       <div class="s2" id="apDesc">궁합 포함 PDF 30쪽 이상 · 가려진 달 전부 + 궁금한 점 답변 · 입금 확인 후 48시간 안에 보내 드려요</div>
       <div class="apinfo" id="apInfo"></div>
-      <label>이름 *</label><input id="apName" maxlength="20" placeholder="입금자명과 같게 적어 주세요">
-      <label>연락처 (휴대폰) * — PDF를 카카오톡이나 문자로 보내 드려요</label><input id="apPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000">
+      <label id="apNameL">이름 *</label><input id="apName" maxlength="20" placeholder="입금자명과 같게 적어 주세요">
+      <label id="apPhoneL">연락처 (휴대폰) * — PDF를 카카오톡이나 문자로 보내 드려요</label><input id="apPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000">
       <div id="apFull"><label>이메일 (선택 — 메일로도 받고 싶다면)</label><input id="apEmail" type="email" maxlength="60">
       <label>궁합 볼 상대 (선택)</label><textarea id="apPartner" maxlength="300" placeholder="예: 홍길동 / 남 / 양력 1990.5.3 / 오전 7시 / 서울"></textarea>
       <label>궁금한 점 (선택, 최대 5개)</label><textarea id="apQ" maxlength="1500" placeholder="예: 2027년에 이직해도 될까?"></textarea></div>
@@ -137,15 +140,13 @@
     <div id="apDone" class="apply hide">
       <h3>✓ 신청이 접수됐어요</h3>
       <div class="s2" id="doneMsg">아래 계좌로 <b style="color:#fff">40,000원</b>을 입금해 주세요. 입금이 확인되면 48시간 안에 PDF를 보내 드려요.</div>
-      <a id="payBtn" class="cta" style="display:none;background:#c81e28;color:#fff" onclick="track('payapp')">💳 카드 · 카카오페이로 결제하기</a>
+      <a id="payBtn" class="cta" style="display:none;background:#c81e28;color:#fff" onclick="track('pay')">💳 카드 · 카카오페이로 결제하기</a>
       <div id="orAcct" class="s2" style="display:none;margin-top:12px">계좌이체가 편하면 아래 계좌로 입금해도 돼요.</div>
       <div class="acct">카카오뱅크<br>3333-03-0288195<br><span style="font-size:15px;font-weight:400">예금주 정*훈</span></div>
       <button type="button" class="btn2" onclick="copyAcct()">계좌번호 복사</button>
       <div class="s2" style="margin-top:10px">입금자명은 신청하신 이름으로 해 주세요. 궁금한 점은 카카오톡 채널 '사주현월'로 편하게 물어봐 주세요.</div>
       <a class="cta sub" href="https://pf.kakao.com/_ZSQLn/chat" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
     </div>
-    <div class="why">AI 자동 리포트가 아니라, 사람이 검토한 30쪽 풀이 + 궁합 + 질문 답변</div>
-    <a class="cta sub" onclick="track('ch')" href="https://pf.kakao.com/_ZSQLn/friend" target="_blank" rel="noopener">🌙 카카오 채널 추가하고 소식 받기</a>
     <a class="cta sub" href="https://www.threads.com/@hyunwol_saju" target="_blank" rel="noopener">매일 띠·일간별 운세 보기 (Threads)</a>
     <div class="what" style="text-align:center">결과 화면을 캡처해 두면 나중에 다시 볼 수 있어요.</div>
     <button class="go" style="background:#222" onclick="again()">다른 사람 사주 보기</button>
@@ -156,6 +157,7 @@
 <script>var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';var SRC=(new URLSearchParams(location.search).get('src')||'direct').replace(/[^a-z0-9_-]/gi,'').slice(0,20);try{localStorage.removeItem('hw_me');}catch(e){}function track(k){try{fetch(APPS+'?ev='+k+'&src='+encodeURIComponent(SRC),{mode:'no-cors',credentials:'omit',keepalive:true});}catch(e){}}</script>
 <script src="data.js"></script>
 <script src="engine.js"></script>
+<script src="report.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 
@@ -239,17 +241,20 @@ $('f').onsubmit=e=>{
   rows+=t.rel?`<div class="lr">💍 내 <b>배우자 자리</b>가 2027년과 <b>${REL[t.rel]}</b>.<br>연애·결혼에서 이게 뜻하는 건 ${S}</div>`:`<div class="lr">💍 <b>관계 흐름을 살펴볼 달이 ${t.spouseMonths}번</b> 있어요.<br>마음이 움직이기 쉬운 달은 ${M(t.spouseMonths)}이에요.</div>`;
   rows+=t.job?`<div class="lr">💼 이직·승진, <b>움직이기 좋은 달</b>은 ${M(t.job)}이에요.</div>`:`<div class="lr">💼 직함·평가 별이 뜨는 달은 없어요.<br>대신 일에서 힘을 쓸 곳은 ${S}</div>`;
   $('lock').innerHTML='<h3></h3>'+rows;
-  $('lock').querySelector('h3').textContent=who+'2027년 월별 흐름은 종합 풀이에서 확인해요';
+  $('lock').querySelector('h3').textContent=who+'2027년 가려진 달, 4,900원이면 바로 열려요';
+  try{const ml=monthReport(r,segVal.g,2027);const R=buildReport(r,segVal.g,ml,2027);const x=R.best[0];const lb=x.m.label==='1월'?'2028년 1월':x.m.label;
+    $('peek').innerHTML='<div class="pk">👀 미리보기 · 2027년 베스트 1위 달</div><b style="font-size:18px">'+lb+'</b> <span style="color:#888;font-size:13px">'+x.m.range+'</span><div style="margin-top:6px">'+x.why+'이에요. '+x.out+'이에요. '+x.inn+'</div><div class="pd">✔ 할 일: '+x.todo+'</div><div class="pa">✕ 피할 일: '+x.avoid+'</div><div class="pm">나머지 11달, 한 해 총평, 조심할 달은 아래에서 열 수 있어요.</div>';}catch(e){$('peek').innerHTML='';}
   $('f').classList.add('hide');$('res').classList.remove('hide');window.scrollTo(0,0);
 };
 function again(){$('res').classList.add('hide');$('f').classList.remove('hide');window.scrollTo(0,0);}
 </script>
 <script>
-var AP_PROD='full';function openApply(pr){AP_PROD=pr||'full';var m=AP_PROD==='month';$('apTitle').textContent=m?'2027 가려진 달 전부 공개 · 4,900원':'종합 사주 풀이 신청 · 40,000원';$('apDesc').textContent=m?'2027 한 해 총평 + 올해 베스트 3달·조심할 달 + 계절별 흐름 + 12달 할 일·피할 일 (약 2,500자) · 결제하면 결과가 바로 열려요':'궁합 포함 PDF 30쪽 이상 · 가려진 달 전부 + 궁금한 점 답변 · 입금 확인 후 48시간 안에 보내 드려요';$('apFull').style.display=m?'none':'block';$('apply').classList.add('hide');$('apDone').classList.add('hide');track('paid');var L=window.LAST||{};$('apInfo').textContent=(L.gender||'')+' · '+(L.cal||'')+' '+(L.birth||'')+' · '+(L.time==='모름'?'시간 모름':(L.time||''))+' · '+(L.place||'');if(L.name&&!$('apName').value)$('apName').value=L.name;$('apply').classList.remove('hide');$('apply').scrollIntoView({behavior:'smooth',block:'start'});}
-function sendApply(){var nm=$('apName').value.trim(),ph=$('apPhone').value.trim();if(!nm){alert('이름을 적어 주세요.');return;}if(ph.replace(/[^0-9]/g,'').length<9){alert('연락처를 확인해 주세요.');return;}if(!$('apAgree').checked){alert('정보 전달 동의에 체크해 주세요.');return;}
+var AP_PROD='full';var PROD={month:{t:'2027 가려진 달 전부 공개 · 4,900원',d:'2027 한 해 총평 + 올해 베스트 3달·조심할 달 + 계절별 흐름 + 12달 할 일·피할 일 (약 2,500자) · 생년월일로 바로 계산해 결제하면 바로 열려요',amt:'4,900원',ev:'m49'},love:{t:'2027 연애·인연 풀이 · 19,800원',d:'내 연애 스타일 · 배우자 자리와 배우자 별 · 인연이 움직이는 달과 조심할 달 · 계절별 연애 온도 · 잘 맞는 상대 + 가려진 달 전부 포함 · 생년월일로 바로 계산해 결제하면 바로 열려요',amt:'19,800원',ev:'l198'},full:{t:'종합 사주 풀이 신청 · 40,000원',d:'궁합 포함 PDF 30쪽 이상 · 가려진 달 전부 + 궁금한 점 답변 · 입금 확인 후 48시간 안에 보내 드려요',amt:'40,000원',ev:'f40'}};
+function openApply(pr){AP_PROD=PROD[pr]?pr:'full';var P=PROD[AP_PROD],q=AP_PROD!=='full';$('apTitle').textContent=P.t;$('apDesc').textContent=P.d;$('apFull').style.display=q?'none':'block';$('apNameL').textContent=q?'이름 (선택)':'이름 *';$('apName').placeholder=q?'비워 둬도 돼요':'입금자명과 같게 적어 주세요';$('apPhoneL').textContent=q?'연락처 (휴대폰) * — 결제창과 결과 링크 안내에 써요':'연락처 (휴대폰) * — PDF를 카카오톡이나 문자로 보내 드려요';$('apBtn').textContent=q?'💳 '+P.amt+' 결제하기':'신청하기';$('apply').classList.add('hide');$('apDone').classList.add('hide');track(P.ev);var L=window.LAST||{};$('apInfo').textContent=(L.gender||'')+' · '+(L.cal||'')+' '+(L.birth||'')+' · '+(L.time==='모름'?'시간 모름':(L.time||''))+' · '+(L.place||'');if(L.name&&!$('apName').value)$('apName').value=L.name;$('apply').classList.remove('hide');$('apply').scrollIntoView({behavior:'smooth',block:'start'});}
+function sendApply(){var nm=$('apName').value.trim(),ph=$('apPhone').value.trim(),q=AP_PROD!=='full';if(!nm&&!q){alert('이름을 적어 주세요.');return;}if(ph.replace(/[^0-9]/g,'').length<9){alert('연락처를 확인해 주세요.');return;}if(!$('apAgree').checked){alert('정보 전달 동의에 체크해 주세요.');return;}
 var L=window.LAST||{};var b=new URLSearchParams({product:AP_PROD,lon:String(L.lon||''),agree:'yes',name:nm,phone:ph,email:$('apEmail').value.trim(),gender:L.gender||'',cal:L.cal||'',birth:L.birth||'',time:L.time||'',place:L.place||'',partner:$('apPartner').value.trim(),questions:$('apQ').value.trim(),src:SRC});
-$('apBtn').disabled=true;$('apBtn').textContent='보내는 중…';
-var PAYURL='';fetch(APPS,{method:'POST',credentials:'omit',body:b}).then(function(r){return r.json();}).then(function(j){PAYURL=(j&&j.payurl)||'';}).catch(function(){}).finally(function(){var m=AP_PROD==='month',amt=(m?'4,900원':'40,000원');if(PAYURL){$('payBtn').href=PAYURL;$('payBtn').style.display='block';$('orAcct').style.display='block';$('doneMsg').innerHTML='<b style="color:#fff">'+amt+'</b> 결제만 하면 끝이에요. '+(m?'결제가 끝나면 결과가 바로 열려요. 링크는 30일 동안 열려요.':'결제가 확인되면 48시간 안에 PDF를 보내 드려요. 그 전에 가려진 달 결과는 바로 열려요.');}else{$('payBtn').style.display='none';$('orAcct').style.display='none';$('doneMsg').innerHTML='아래 계좌로 <b style="color:#fff">'+amt+'</b>을 입금해 주세요. '+(m?'입금이 확인되면 결과 링크를 문자나 카카오톡으로 보내 드려요. 링크는 30일 동안 열려요.':'입금이 확인되면 48시간 안에 PDF를 보내 드려요.');}$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
+$('apBtn').disabled=true;$('apBtn').textContent=q?'결제창 여는 중…':'보내는 중…';
+var PAYURL='';fetch(APPS,{method:'POST',credentials:'omit',body:b}).then(function(r){return r.json();}).then(function(j){PAYURL=(j&&j.payurl)||'';}).catch(function(){}).finally(function(){var m=AP_PROD!=='full',amt=PROD[AP_PROD].amt;$('apBtn').disabled=false;$('apBtn').textContent=m?'💳 '+amt+' 결제하기':'신청하기';if(PAYURL&&m){track('pay');setTimeout(function(){location.href=PAYURL;},250);}if(PAYURL){$('payBtn').href=PAYURL;$('payBtn').style.display='block';$('orAcct').style.display='block';$('doneMsg').innerHTML='<b style="color:#fff">'+amt+'</b> 결제만 하면 끝이에요. '+(m?'결제가 끝나면 결과가 바로 열려요. 링크는 30일 동안 열려요.':'결제가 확인되면 48시간 안에 PDF를 보내 드려요. 그 전에 가려진 달 결과는 바로 열려요.');}else{$('payBtn').style.display='none';$('orAcct').style.display='none';$('doneMsg').innerHTML='아래 계좌로 <b style="color:#fff">'+amt+'</b>을 입금해 주세요. '+(m?'입금이 확인되면 결과 링크를 문자나 카카오톡으로 보내 드려요. 링크는 30일 동안 열려요.':'입금이 확인되면 48시간 안에 PDF를 보내 드려요.');}$('apply').classList.add('hide');$('apDone').classList.remove('hide');$('apDone').scrollIntoView({behavior:'smooth',block:'start'});});}
 function copyAcct(){var t='카카오뱅크 3333-03-0288195';try{navigator.clipboard.writeText(t).then(function(){alert('계좌번호를 복사했어요.');},function(){prompt('길게 눌러 복사해 주세요',t);});}catch(e){prompt('길게 눌러 복사해 주세요',t);}}
 </script>
 </body>
