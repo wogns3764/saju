@@ -124,7 +124,7 @@ function months(list,tag){var a=list.filter(function(m){return m.tags.indexOf(ta
       h+='<div class="mon"><div class="mh"><b>'+ML(m.label)+' · '+m.gz+'월</b><span>'+m.range+'</span></div>'+(chips?'<div class="chips">'+chips+'</div>':'')+
       '<div class="tip">'+esc(x.out)+'이에요. '+esc(x.inn)+'</div>'+(x.relTxt?'<div class="tip" style="margin-top:4px">💍 '+esc(x.relTxt)+'</div>':'')+
       '<div class="do">✔ 할 일: '+esc(x.todo)+'</div><div class="dont">✕ 피할 일: '+esc(x.avoid)+'</div></div>';});
-    h+='<div class="note">달은 양력 1일이 아니라 절기(절입일) 기준이에요. 날짜 옆 범위가 그 달의 실제 기간이에요. 위 글자(천간)는 겉으로 드러나는 흐름, 아래 글자(지지)는 속과 생활에서 움직이는 흐름으로 읽었어요. 이 링크는 신청일로부터 30일 동안 열려요. 필요하면 화면을 캡처해 두세요.<br>원국: '+esc(pil)+'</div></div>';
+    h+='<div class="note">달은 양력 1일이 아니라 절기(절입일) 기준이에요. 날짜 옆 범위가 그 달의 실제 기간이에요. 위 글자(천간)는 겉으로 드러나는 흐름, 아래 글자(지지)는 속과 생활에서 움직이는 흐름으로 읽었어요. 이 링크는 신청일로부터 30일 동안 열려요. 링크를 잃어버려도 첫 화면의 \'결제한 결과 다시 보기\'에서 결제할 때 넣은 휴대폰 번호와 생년월일로 다시 열 수 있어요.<br>원국: '+esc(pil)+'</div></div>';
     if(!isFull)h+='<div class="card"><h2>더 깊게 보고 싶다면</h2>'+(isLove?'':'<div class="tip">내 연애 스타일, 배우자 자리, 인연이 움직이는 달과 조심할 달을 따로 정리한 <b>2027 연애·인연 풀이(19,800원)</b>도 있어요. 무료 풀이 화면 아래에서 신청할 수 있어요.</div><a class="cta" href="./?src=report_love">💍 연애·인연 풀이 보기</a>')+'<div style="height:10px"></div><div class="tip">타고난 사주 전체, 궁합, 궁금한 점 답변까지 담은 <b>종합 사주 풀이(PDF 30쪽 이상)</b>도 있어요.</div>'+
       '<a class="cta" href="./?src=report">📕 종합 사주 풀이 보기</a></div>';
     document.getElementById('out').innerHTML=h;

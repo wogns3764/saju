@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사주 현월 | 결제한 결과 다시 보기</title>
+<meta name="robots" content="noindex">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0a0a;color:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 60px}
+  .brand{color:#c81e28;font-weight:700;letter-spacing:1px;font-size:14px}
+  h1{font-size:24px;margin:6px 0 4px}
+  .sub{color:#9a9a9a;font-size:14px;margin-bottom:18px}
+  label{display:block;font-size:13px;color:#aaa;margin:14px 0 6px}
+  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#151515;color:#f2f2f2;font-size:16px}
+  .row{display:flex;gap:8px}.row>*{flex:1}
+  .go{width:100%;margin-top:22px;padding:15px;border:0;border-radius:12px;background:#c81e28;color:#fff;font-size:17px;font-weight:700}
+  .go:disabled{opacity:.6}
+  .msg{margin-top:16px;font-size:14px;color:#ddd}
+  .item{display:block;margin-top:10px;padding:14px;border:1px solid #c81e28;border-radius:12px;color:#fff;text-decoration:none;background:#1a0709}
+  .item small{color:#aaa}
+  .foot{color:#666;font-size:12px;text-align:center;margin-top:36px}
+  a{color:#ff7a82}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">사주 현월</div>
+  <h1>결제한 결과 다시 보기</h1>
+  <div class="sub">결제할 때 넣은 휴대폰 번호와 생년월일을 넣으면 결과 화면을 다시 열 수 있어요. 결과는 결제일로부터 30일 동안 열려요.</div>
+  <label for="ph">휴대폰 번호</label>
+  <input id="ph" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel">
+  <label>생년월일 (결제할 때 넣은 날짜 그대로, 음력으로 넣었다면 음력 날짜)</label>
+  <div class="row"><select id="yy"></select><select id="mm"></select><select id="dd"></select></div>
+  <button class="go" id="btn" onclick="go()">결과 찾기</button>
+  <div class="msg" id="msg"></div>
+  <div class="foot"><a href="./" style="color:#888">무료 풀이 첫 화면</a> · 문의 카카오톡 채널 '사주현월'<br><a href="policy.html" style="color:#888">이용약관 · 개인정보처리방침 · 환불정책</a></div>
+</div>
+<script>
+var APPS='https://script.google.com/macros/s/AKfycbxlUtO7CWJdFIo83OZ4gWfkBCCZSeOAJ2XPS_lMCsS7S6Yq7sfbNKqMcpdQH-MLVv2GTA/exec';
+function $(i){return document.getElementById(i);}
+(function(){var y=$('yy'),m=$('mm'),d=$('dd'),i;for(i=2026;i>=1930;i--)y.add(new Option(i+'년',i,false,i===1990));for(i=1;i<=12;i++)m.add(new Option(i+'월',i));for(i=1;i<=31;i++)d.add(new Option(i+'일',i));})();
+function p2(n){return ('0'+n).slice(-2);}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function go(){
+  var ph=$('ph').value.replace(/[^0-9]/g,''),b=$('yy').value+p2($('mm').value)+p2($('dd').value),msg=$('msg'),btn=$('btn');
+  if(ph.length<10||ph.length>11){msg.textContent='휴대폰 번호를 다시 확인해 주세요.';return;}
+  btn.disabled=true;msg.textContent='찾는 중...';
+  fetch(APPS+'?find='+ph+'&b='+b,{credentials:'omit'}).then(function(r){return r.json();}).then(function(j){
+    btn.disabled=false;
+    if(j&&j.ok&&j.items&&j.items.length){
+      if(j.items.length===1){location.href='r.html?t='+encodeURIComponent(j.items[0].t);return;}
+      msg.innerHTML='결제한 결과가 '+j.items.length+'개 있어요.'+j.items.map(function(x){return '<a class="item" href="r.html?t='+encodeURIComponent(x.t)+'">'+esc(x.product)+'<br><small>'+esc(x.date)+' 결제</small></a>';}).join('');
+    }else if(j&&j.why==='wait'){msg.textContent='여러 번 시도해서 잠시 막혔어요. 10분 뒤에 다시 해 주세요.';}
+    else{msg.innerHTML='결제 기록을 찾지 못했어요. 결제할 때 넣은 번호와 생년월일이 맞는지 확인해 주세요. 결제한 지 30일이 지났거나 계속 안 되면 카카오톡 채널 \'사주현월\'로 문의해 주세요.';}
+  }).catch(function(){btn.disabled=false;msg.textContent='잠시 연결이 안 돼요. 조금 뒤에 다시 해 주세요.';});
+}
+</script>
+</body>
+</html>
